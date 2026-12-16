@@ -11,7 +11,7 @@ body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f4f5f
 h1 { font-size: 26px; margin: 0 0 4px; }
 h2 { font-size: 18px; margin: 28px 0 10px; }
 .sub { color: #59636e; font-size: 14px; margin-bottom: 20px; }
-.caixa { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); overflow: hidden; }
+.caixa { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 14px; }
 th { background: #24292f; color: #fff; font-weight: 600; padding: 8px 6px; }
 td { padding: 7px 6px; border-bottom: 1px solid #eaeef2; text-align: center; font-variant-numeric: tabular-nums; }
@@ -26,6 +26,7 @@ td.pts { font-weight: 700; }
 .z-reb .pos { background: #cf222e; color: #fff; }
 .forma span { display: inline-block; width: 18px; height: 18px; line-height: 18px; border-radius: 50%;
   color: #fff; font-size: 11px; font-weight: 700; margin: 0 1px; }
+td.forma { white-space: nowrap; }
 .f-V { background: #2da44e; } .f-E { background: #8c959f; } .f-D { background: #cf222e; }
 .legenda { font-size: 13px; color: #59636e; margin-top: 12px; }
 .legenda span.cor { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin: 0 4px 0 14px; }
@@ -40,7 +41,7 @@ td.pct { width: 64px; } td.fav { font-weight: 700; }
 .barra { display: flex; height: 12px; border-radius: 6px; overflow: hidden; min-width: 140px; }
 .seg-m { background: #1f6feb; } .seg-e { background: #afb8c1; } .seg-v { background: #e16f24; }
 th.c-m { color: #a5c8ff; } th.c-v { color: #ffc8a0; }
-details { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); margin-bottom: 8px; }
+details { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); margin-bottom: 8px; overflow-x: auto; }
 summary { cursor: pointer; padding: 10px 14px; font-weight: 600; }
 details table { font-size: 13px; } details td, details th { padding: 5px 8px; }
 details th { background: #eaeef2; color: #1f2328; }
@@ -98,6 +99,35 @@ a.atalho b { display: block; font-size: 17px; margin-bottom: 2px; } a.atalho sma
 .secundario { font-size: 14px; }
 ul.lista li b { display: inline-block; min-width: 170px; }
 ul.lista li a { margin-right: 14px; }
+@media (max-width: 600px) {
+  .conteudo { padding: 16px 10px 40px; }
+  h1 { font-size: 22px; } h2 { font-size: 17px; margin-top: 24px; }
+  table { font-size: 13px; } th, td { padding: 6px 4px; }
+  img.escudo { margin-right: 5px; } img.escudo.dir { margin-left: 5px; }
+  ul.lista li b { display: block; margin-bottom: 2px; }
+  table.classif th:nth-child(8), table.classif td:nth-child(8), table.classif th:nth-child(9),
+  table.classif td:nth-child(9), table.classif th:nth-child(11), table.classif td:nth-child(11) { display: none; }
+  .pos { width: 22px; height: 22px; line-height: 22px; font-size: 12px; }
+  .forma span { width: 15px; height: 15px; line-height: 15px; font-size: 9px; margin: 0; }
+  table.jogos, table.jogos tbody { display: block; }
+  table.jogos tr:first-child { display: none; }
+  table.jogos tr { display: grid; grid-template-columns: 1fr auto 1fr; column-gap: 10px; row-gap: 4px;
+    grid-template-areas: 'data data data' 'mand plac visi' 'pm pe pv' 'barra barra barra';
+    padding: 10px 12px; border-bottom: 1px solid #eaeef2; }
+  table.jogos tr:last-child { border-bottom: 0; }
+  table.jogos td { border: 0; padding: 0; background: none; }
+  table.jogos td.data { grid-area: data; text-align: center; }
+  table.jogos td.mand { grid-area: mand; white-space: normal; font-size: 14px; }
+  table.jogos td.visi { grid-area: visi; white-space: normal; font-size: 14px; }
+  table.jogos td.placar { grid-area: plac; align-self: center; font-size: 14px; }
+  table.jogos td.pct { width: auto; padding: 1px 5px; border-radius: 4px; }
+  table.jogos td.p-m { grid-area: pm; justify-self: end; }
+  table.jogos td.p-e { grid-area: pe; justify-self: center; }
+  table.jogos td.p-v { grid-area: pv; justify-self: start; }
+  table.jogos td.p-e::before { content: 'empate '; font-weight: 400; font-size: 12px; color: #59636e; }
+  table.jogos td.b { grid-area: barra; padding-top: 2px; }
+  table.jogos .barra { min-width: 0; height: 8px; }
+}
 </style>
 </head>
 <body>
@@ -111,7 +141,7 @@ ul.lista li a { margin-right: 14px; }
 <a class="atalho" href="rodada_35_evolucao.html"><span class="icone i-evolucao"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M3 3v18h18'/><path d='M7 15l4-4 3 3 6-6'/></svg></span><span><b>Evolu&ccedil;&atilde;o dos times</b><small>Posi&ccedil;&atilde;o e chances ao longo das rodadas</small></span></a>
 </div>
 <div class="secundario"><a href="anteriores.html">Rodadas anteriores &rarr;</a></div>
-<div class="nota">Gerado em 16/12/2026 10:40</div>
+<div class="nota">Gerado em 16/12/2026 11:08</div>
 </div>
 </body>
 </html>

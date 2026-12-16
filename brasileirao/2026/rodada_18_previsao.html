@@ -11,7 +11,7 @@ body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f4f5f
 h1 { font-size: 26px; margin: 0 0 4px; }
 h2 { font-size: 18px; margin: 28px 0 10px; }
 .sub { color: #59636e; font-size: 14px; margin-bottom: 20px; }
-.caixa { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); overflow: hidden; }
+.caixa { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; font-size: 14px; }
 th { background: #24292f; color: #fff; font-weight: 600; padding: 8px 6px; }
 td { padding: 7px 6px; border-bottom: 1px solid #eaeef2; text-align: center; font-variant-numeric: tabular-nums; }
@@ -26,6 +26,7 @@ td.pts { font-weight: 700; }
 .z-reb .pos { background: #cf222e; color: #fff; }
 .forma span { display: inline-block; width: 18px; height: 18px; line-height: 18px; border-radius: 50%;
   color: #fff; font-size: 11px; font-weight: 700; margin: 0 1px; }
+td.forma { white-space: nowrap; }
 .f-V { background: #2da44e; } .f-E { background: #8c959f; } .f-D { background: #cf222e; }
 .legenda { font-size: 13px; color: #59636e; margin-top: 12px; }
 .legenda span.cor { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin: 0 4px 0 14px; }
@@ -40,7 +41,7 @@ td.pct { width: 64px; } td.fav { font-weight: 700; }
 .barra { display: flex; height: 12px; border-radius: 6px; overflow: hidden; min-width: 140px; }
 .seg-m { background: #1f6feb; } .seg-e { background: #afb8c1; } .seg-v { background: #e16f24; }
 th.c-m { color: #a5c8ff; } th.c-v { color: #ffc8a0; }
-details { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); margin-bottom: 8px; }
+details { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); margin-bottom: 8px; overflow-x: auto; }
 summary { cursor: pointer; padding: 10px 14px; font-weight: 600; }
 details table { font-size: 13px; } details td, details th { padding: 5px 8px; }
 details th { background: #eaeef2; color: #1f2328; }
@@ -98,32 +99,61 @@ a.atalho b { display: block; font-size: 17px; margin-bottom: 2px; } a.atalho sma
 .secundario { font-size: 14px; }
 ul.lista li b { display: inline-block; min-width: 170px; }
 ul.lista li a { margin-right: 14px; }
+@media (max-width: 600px) {
+  .conteudo { padding: 16px 10px 40px; }
+  h1 { font-size: 22px; } h2 { font-size: 17px; margin-top: 24px; }
+  table { font-size: 13px; } th, td { padding: 6px 4px; }
+  img.escudo { margin-right: 5px; } img.escudo.dir { margin-left: 5px; }
+  ul.lista li b { display: block; margin-bottom: 2px; }
+  table.classif th:nth-child(8), table.classif td:nth-child(8), table.classif th:nth-child(9),
+  table.classif td:nth-child(9), table.classif th:nth-child(11), table.classif td:nth-child(11) { display: none; }
+  .pos { width: 22px; height: 22px; line-height: 22px; font-size: 12px; }
+  .forma span { width: 15px; height: 15px; line-height: 15px; font-size: 9px; margin: 0; }
+  table.jogos, table.jogos tbody { display: block; }
+  table.jogos tr:first-child { display: none; }
+  table.jogos tr { display: grid; grid-template-columns: 1fr auto 1fr; column-gap: 10px; row-gap: 4px;
+    grid-template-areas: 'data data data' 'mand plac visi' 'pm pe pv' 'barra barra barra';
+    padding: 10px 12px; border-bottom: 1px solid #eaeef2; }
+  table.jogos tr:last-child { border-bottom: 0; }
+  table.jogos td { border: 0; padding: 0; background: none; }
+  table.jogos td.data { grid-area: data; text-align: center; }
+  table.jogos td.mand { grid-area: mand; white-space: normal; font-size: 14px; }
+  table.jogos td.visi { grid-area: visi; white-space: normal; font-size: 14px; }
+  table.jogos td.placar { grid-area: plac; align-self: center; font-size: 14px; }
+  table.jogos td.pct { width: auto; padding: 1px 5px; border-radius: 4px; }
+  table.jogos td.p-m { grid-area: pm; justify-self: end; }
+  table.jogos td.p-e { grid-area: pe; justify-self: center; }
+  table.jogos td.p-v { grid-area: pv; justify-self: start; }
+  table.jogos td.p-e::before { content: 'empate '; font-weight: 400; font-size: 12px; color: #59636e; }
+  table.jogos td.b { grid-area: barra; padding-top: 2px; }
+  table.jogos .barra { min-width: 0; height: 8px; }
+}
 </style>
 </head>
 <body>
 <div class="conteudo">
 <a class="voltar" href="index.html">&larr; P&aacute;gina inicial</a>
 <h1>Previs&atilde;o da rodada 18</h1>
-<div class="sub">Brasileir&atilde;o S&eacute;rie A 2026 &middot; previs&atilde;o feita em 15/12/2026 23:25 com base em 167 jogos (at&eacute; 30/05/2026 16:00) &middot; p&aacute;gina gerado em 16/12/2026 10:40</div>
-<div class="caixa"><table>
+<div class="sub">Brasileir&atilde;o S&eacute;rie A 2026 &middot; previs&atilde;o feita em 15/12/2026 23:25 com base em 167 jogos (at&eacute; 30/05/2026 16:00) &middot; p&aacute;gina gerado em 16/12/2026 11:08</div>
+<div class="caixa"><table class="jogos">
 <tr><th>Data</th><th class="time" style="text-align:right">Mandante</th><th class="c-m">Mandante</th><th>Empate</th><th class="c-v">Visitante</th><th class="time">Visitante</th><th>Resultado</th><th></th></tr>
-<tr><td class="data">sáb. 30/05 16:00</td><td class="mand">Athletico-PR<img class="escudo dir" src="../escudos/athletico-pr.png" alt=""></td><td class="pct fav ok">55,1%</td><td class="pct">20,2%</td><td class="pct">24,7%</td><td class="visi"><img class="escudo" src="../escudos/mirassol.png" alt="">Mirassol</td><td class="placar">1 x 0</td><td><div class="barra"><div class="seg-m" style="width:55.1%"></div><div class="seg-e" style="width:20.2%"></div><div class="seg-v" style="width:24.7%"></div></div></td></tr>
-<tr><td class="data">sáb. 30/05 16:00</td><td class="mand">Flamengo<img class="escudo dir" src="../escudos/flamengo.png" alt=""></td><td class="pct fav ok">61,2%</td><td class="pct">18,2%</td><td class="pct">20,6%</td><td class="visi"><img class="escudo" src="../escudos/coritiba.png" alt="">Coritiba</td><td class="placar">3 x 0</td><td><div class="barra"><div class="seg-m" style="width:61.2%"></div><div class="seg-e" style="width:18.2%"></div><div class="seg-v" style="width:20.6%"></div></div></td></tr>
-<tr><td class="data">sáb. 30/05 17:30</td><td class="mand">Bahia<img class="escudo dir" src="../escudos/bahia.png" alt=""></td><td class="pct fav ok">36,4%</td><td class="pct">34,2%</td><td class="pct">29,4%</td><td class="visi"><img class="escudo" src="../escudos/botafogo.png" alt="">Botafogo</td><td class="placar">2 x 1</td><td><div class="barra"><div class="seg-m" style="width:36.4%"></div><div class="seg-e" style="width:34.2%"></div><div class="seg-v" style="width:29.4%"></div></div></td></tr>
-<tr><td class="data">sáb. 30/05 17:30</td><td class="mand">Grêmio<img class="escudo dir" src="../escudos/gremio.png" alt=""></td><td class="pct fav">38,8%</td><td class="pct">29,3%</td><td class="pct erro">31,9%</td><td class="visi"><img class="escudo" src="../escudos/corinthians.png" alt="">Corinthians</td><td class="placar">1 x 3</td><td><div class="barra"><div class="seg-m" style="width:38.8%"></div><div class="seg-e" style="width:29.3%"></div><div class="seg-v" style="width:31.9%"></div></div></td></tr>
-<tr><td class="data">sáb. 30/05 20:00</td><td class="mand">Santos<img class="escudo dir" src="../escudos/santos.png" alt=""></td><td class="pct fav ok">47,7%</td><td class="pct">23,6%</td><td class="pct">28,7%</td><td class="visi"><img class="escudo" src="../escudos/vitoria.png" alt="">Vitória</td><td class="placar">3 x 1</td><td><div class="barra"><div class="seg-m" style="width:47.7%"></div><div class="seg-e" style="width:23.6%"></div><div class="seg-v" style="width:28.7%"></div></div></td></tr>
-<tr><td class="data">dom. 31/05 11:00</td><td class="mand">Bragantino<img class="escudo dir" src="../escudos/bragantino.png" alt=""></td><td class="pct fav ok">51,2%</td><td class="pct">21,1%</td><td class="pct">27,7%</td><td class="visi"><img class="escudo" src="../escudos/internacional.png" alt="">Internacional</td><td class="placar">3 x 1</td><td><div class="barra"><div class="seg-m" style="width:51.2%"></div><div class="seg-e" style="width:21.1%"></div><div class="seg-v" style="width:27.7%"></div></div></td></tr>
-<tr><td class="data">dom. 31/05 16:00</td><td class="mand">Palmeiras<img class="escudo dir" src="../escudos/palmeiras.png" alt=""></td><td class="pct fav ok">80,8%</td><td class="pct">14,7%</td><td class="pct">4,5%</td><td class="visi"><img class="escudo" src="../escudos/chapecoense.png" alt="">Chapecoense</td><td class="placar">1 x 0</td><td><div class="barra"><div class="seg-m" style="width:80.8%"></div><div class="seg-e" style="width:14.7%"></div><div class="seg-v" style="width:4.5%"></div></div></td></tr>
-<tr><td class="data">dom. 31/05 16:00</td><td class="mand">Vasco<img class="escudo dir" src="../escudos/vasco.png" alt=""></td><td class="pct fav">42,6%</td><td class="pct">26,1%</td><td class="pct erro">31,3%</td><td class="visi"><img class="escudo" src="../escudos/atletico-mg.png" alt="">Atlético-MG</td><td class="placar">0 x 1</td><td><div class="barra"><div class="seg-m" style="width:42.6%"></div><div class="seg-e" style="width:26.1%"></div><div class="seg-v" style="width:31.3%"></div></div></td></tr>
-<tr><td class="data">dom. 31/05 20:30</td><td class="mand">Cruzeiro<img class="escudo dir" src="../escudos/cruzeiro.png" alt=""></td><td class="pct fav">51,6%</td><td class="pct erro">21,0%</td><td class="pct">27,4%</td><td class="visi"><img class="escudo" src="../escudos/fluminense.png" alt="">Fluminense</td><td class="placar">1 x 1</td><td><div class="barra"><div class="seg-m" style="width:51.6%"></div><div class="seg-e" style="width:21.0%"></div><div class="seg-v" style="width:27.4%"></div></div></td></tr>
-<tr><td class="data">dom. 31/05 20:30</td><td class="mand">Remo<img class="escudo dir" src="../escudos/remo.png" alt=""></td><td class="pct erro">30,5%</td><td class="pct fav">37,2%</td><td class="pct">32,3%</td><td class="visi"><img class="escudo" src="../escudos/sao-paulo.png" alt="">São Paulo</td><td class="placar">1 x 0</td><td><div class="barra"><div class="seg-m" style="width:30.5%"></div><div class="seg-e" style="width:37.2%"></div><div class="seg-v" style="width:32.3%"></div></div></td></tr>
+<tr><td class="data">sáb. 30/05 16:00</td><td class="mand">Athletico-PR<img class="escudo dir" src="../escudos/athletico-pr.png" alt=""></td><td class="pct p-m fav ok">55,1%</td><td class="pct p-e">20,2%</td><td class="pct p-v">24,7%</td><td class="visi"><img class="escudo" src="../escudos/mirassol.png" alt="">Mirassol</td><td class="placar">1 x 0</td><td class="b"><div class="barra"><div class="seg-m" style="width:55.1%"></div><div class="seg-e" style="width:20.2%"></div><div class="seg-v" style="width:24.7%"></div></div></td></tr>
+<tr><td class="data">sáb. 30/05 16:00</td><td class="mand">Flamengo<img class="escudo dir" src="../escudos/flamengo.png" alt=""></td><td class="pct p-m fav ok">61,2%</td><td class="pct p-e">18,2%</td><td class="pct p-v">20,6%</td><td class="visi"><img class="escudo" src="../escudos/coritiba.png" alt="">Coritiba</td><td class="placar">3 x 0</td><td class="b"><div class="barra"><div class="seg-m" style="width:61.2%"></div><div class="seg-e" style="width:18.2%"></div><div class="seg-v" style="width:20.6%"></div></div></td></tr>
+<tr><td class="data">sáb. 30/05 17:30</td><td class="mand">Bahia<img class="escudo dir" src="../escudos/bahia.png" alt=""></td><td class="pct p-m fav ok">36,4%</td><td class="pct p-e">34,2%</td><td class="pct p-v">29,4%</td><td class="visi"><img class="escudo" src="../escudos/botafogo.png" alt="">Botafogo</td><td class="placar">2 x 1</td><td class="b"><div class="barra"><div class="seg-m" style="width:36.4%"></div><div class="seg-e" style="width:34.2%"></div><div class="seg-v" style="width:29.4%"></div></div></td></tr>
+<tr><td class="data">sáb. 30/05 17:30</td><td class="mand">Grêmio<img class="escudo dir" src="../escudos/gremio.png" alt=""></td><td class="pct p-m fav">38,8%</td><td class="pct p-e">29,3%</td><td class="pct p-v erro">31,9%</td><td class="visi"><img class="escudo" src="../escudos/corinthians.png" alt="">Corinthians</td><td class="placar">1 x 3</td><td class="b"><div class="barra"><div class="seg-m" style="width:38.8%"></div><div class="seg-e" style="width:29.3%"></div><div class="seg-v" style="width:31.9%"></div></div></td></tr>
+<tr><td class="data">sáb. 30/05 20:00</td><td class="mand">Santos<img class="escudo dir" src="../escudos/santos.png" alt=""></td><td class="pct p-m fav ok">47,7%</td><td class="pct p-e">23,6%</td><td class="pct p-v">28,7%</td><td class="visi"><img class="escudo" src="../escudos/vitoria.png" alt="">Vitória</td><td class="placar">3 x 1</td><td class="b"><div class="barra"><div class="seg-m" style="width:47.7%"></div><div class="seg-e" style="width:23.6%"></div><div class="seg-v" style="width:28.7%"></div></div></td></tr>
+<tr><td class="data">dom. 31/05 11:00</td><td class="mand">Bragantino<img class="escudo dir" src="../escudos/bragantino.png" alt=""></td><td class="pct p-m fav ok">51,2%</td><td class="pct p-e">21,1%</td><td class="pct p-v">27,7%</td><td class="visi"><img class="escudo" src="../escudos/internacional.png" alt="">Internacional</td><td class="placar">3 x 1</td><td class="b"><div class="barra"><div class="seg-m" style="width:51.2%"></div><div class="seg-e" style="width:21.1%"></div><div class="seg-v" style="width:27.7%"></div></div></td></tr>
+<tr><td class="data">dom. 31/05 16:00</td><td class="mand">Palmeiras<img class="escudo dir" src="../escudos/palmeiras.png" alt=""></td><td class="pct p-m fav ok">80,8%</td><td class="pct p-e">14,7%</td><td class="pct p-v">4,5%</td><td class="visi"><img class="escudo" src="../escudos/chapecoense.png" alt="">Chapecoense</td><td class="placar">1 x 0</td><td class="b"><div class="barra"><div class="seg-m" style="width:80.8%"></div><div class="seg-e" style="width:14.7%"></div><div class="seg-v" style="width:4.5%"></div></div></td></tr>
+<tr><td class="data">dom. 31/05 16:00</td><td class="mand">Vasco<img class="escudo dir" src="../escudos/vasco.png" alt=""></td><td class="pct p-m fav">42,6%</td><td class="pct p-e">26,1%</td><td class="pct p-v erro">31,3%</td><td class="visi"><img class="escudo" src="../escudos/atletico-mg.png" alt="">Atlético-MG</td><td class="placar">0 x 1</td><td class="b"><div class="barra"><div class="seg-m" style="width:42.6%"></div><div class="seg-e" style="width:26.1%"></div><div class="seg-v" style="width:31.3%"></div></div></td></tr>
+<tr><td class="data">dom. 31/05 20:30</td><td class="mand">Cruzeiro<img class="escudo dir" src="../escudos/cruzeiro.png" alt=""></td><td class="pct p-m fav">51,6%</td><td class="pct p-e erro">21,0%</td><td class="pct p-v">27,4%</td><td class="visi"><img class="escudo" src="../escudos/fluminense.png" alt="">Fluminense</td><td class="placar">1 x 1</td><td class="b"><div class="barra"><div class="seg-m" style="width:51.6%"></div><div class="seg-e" style="width:21.0%"></div><div class="seg-v" style="width:27.4%"></div></div></td></tr>
+<tr><td class="data">dom. 31/05 20:30</td><td class="mand">Remo<img class="escudo dir" src="../escudos/remo.png" alt=""></td><td class="pct p-m erro">30,5%</td><td class="pct p-e fav">37,2%</td><td class="pct p-v">32,3%</td><td class="visi"><img class="escudo" src="../escudos/sao-paulo.png" alt="">São Paulo</td><td class="placar">1 x 0</td><td class="b"><div class="barra"><div class="seg-m" style="width:30.5%"></div><div class="seg-e" style="width:37.2%"></div><div class="seg-v" style="width:32.3%"></div></div></td></tr>
 </table></div>
 <h2>Jogos atrasados (de rodadas anteriores)</h2>
-<div class="caixa"><table>
+<div class="caixa"><table class="jogos">
 <tr><th>Data</th><th class="time" style="text-align:right">Mandante</th><th class="c-m">Mandante</th><th>Empate</th><th class="c-v">Visitante</th><th class="time">Visitante</th><th>Resultado</th><th></th></tr>
-<tr><td class="data">sex. 17/07 19:30</td><td class="mand">Bahia<img class="escudo dir" src="../escudos/bahia.png" alt=""></td><td class="pct fav ok">66,9%</td><td class="pct">17,3%</td><td class="pct">15,8%</td><td class="visi"><img class="escudo" src="../escudos/chapecoense.png" alt="">Chapecoense</td><td class="placar">2 x 0</td><td><div class="barra"><div class="seg-m" style="width:66.9%"></div><div class="seg-e" style="width:17.3%"></div><div class="seg-v" style="width:15.8%"></div></div></td></tr>
-<tr><td class="data">qui. 23/07 19:30</td><td class="mand">Botafogo<img class="escudo dir" src="../escudos/botafogo.png" alt=""></td><td class="pct fav">51,0%</td><td class="pct erro">22,6%</td><td class="pct">26,4%</td><td class="visi"><img class="escudo" src="../escudos/vitoria.png" alt="">Vitória</td><td class="placar">0 x 0</td><td><div class="barra"><div class="seg-m" style="width:51.0%"></div><div class="seg-e" style="width:22.6%"></div><div class="seg-v" style="width:26.4%"></div></div></td></tr>
-<tr><td class="data">qua. 02/09 19:30</td><td class="mand">Flamengo<img class="escudo dir" src="../escudos/flamengo.png" alt=""></td><td class="pct fav ok">66,1%</td><td class="pct">16,9%</td><td class="pct">17,0%</td><td class="visi"><img class="escudo" src="../escudos/mirassol.png" alt="">Mirassol</td><td class="placar">2 x 0</td><td><div class="barra"><div class="seg-m" style="width:66.1%"></div><div class="seg-e" style="width:16.9%"></div><div class="seg-v" style="width:17.0%"></div></div></td></tr>
+<tr><td class="data">sex. 17/07 19:30</td><td class="mand">Bahia<img class="escudo dir" src="../escudos/bahia.png" alt=""></td><td class="pct p-m fav ok">66,9%</td><td class="pct p-e">17,3%</td><td class="pct p-v">15,8%</td><td class="visi"><img class="escudo" src="../escudos/chapecoense.png" alt="">Chapecoense</td><td class="placar">2 x 0</td><td class="b"><div class="barra"><div class="seg-m" style="width:66.9%"></div><div class="seg-e" style="width:17.3%"></div><div class="seg-v" style="width:15.8%"></div></div></td></tr>
+<tr><td class="data">qui. 23/07 19:30</td><td class="mand">Botafogo<img class="escudo dir" src="../escudos/botafogo.png" alt=""></td><td class="pct p-m fav">51,0%</td><td class="pct p-e erro">22,6%</td><td class="pct p-v">26,4%</td><td class="visi"><img class="escudo" src="../escudos/vitoria.png" alt="">Vitória</td><td class="placar">0 x 0</td><td class="b"><div class="barra"><div class="seg-m" style="width:51.0%"></div><div class="seg-e" style="width:22.6%"></div><div class="seg-v" style="width:26.4%"></div></div></td></tr>
+<tr><td class="data">qua. 02/09 19:30</td><td class="mand">Flamengo<img class="escudo dir" src="../escudos/flamengo.png" alt=""></td><td class="pct p-m fav ok">66,1%</td><td class="pct p-e">16,9%</td><td class="pct p-v">17,0%</td><td class="visi"><img class="escudo" src="../escudos/mirassol.png" alt="">Mirassol</td><td class="placar">2 x 0</td><td class="b"><div class="barra"><div class="seg-m" style="width:66.1%"></div><div class="seg-e" style="width:16.9%"></div><div class="seg-v" style="width:17.0%"></div></div></td></tr>
 </table></div>
 <h2>Desempenho da previs&atilde;o</h2>
 <div class="caixa"><table>
