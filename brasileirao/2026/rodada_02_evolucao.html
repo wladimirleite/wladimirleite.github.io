@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%E2%9A%BD</text></svg>">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evolu&ccedil;&atilde;o dos times &mdash; antes da rodada 2</title>
+<style>
+body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f4f5f7; color: #1f2328; }
+.conteudo { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 26px; margin: 0 0 4px; }
+h2 { font-size: 18px; margin: 28px 0 10px; }
+.sub { color: #59636e; font-size: 14px; margin-bottom: 20px; }
+.caixa { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); overflow: hidden; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th { background: #24292f; color: #fff; font-weight: 600; padding: 8px 6px; }
+td { padding: 7px 6px; border-bottom: 1px solid #eaeef2; text-align: center; font-variant-numeric: tabular-nums; }
+tr:hover td { background: #f6f8fa; }
+td.time, th.time { text-align: left; }
+td.time { font-weight: 600; }
+td.pts { font-weight: 700; }
+.pos { display: inline-block; width: 26px; height: 26px; line-height: 26px; border-radius: 50%; font-weight: 700; }
+.z-lib .pos { background: #1f6feb; color: #fff; }
+.z-pre .pos { background: #79b8ff; color: #0b2a4a; }
+.z-sul .pos { background: #2da44e; color: #fff; }
+.z-reb .pos { background: #cf222e; color: #fff; }
+.forma span { display: inline-block; width: 18px; height: 18px; line-height: 18px; border-radius: 50%;
+  color: #fff; font-size: 11px; font-weight: 700; margin: 0 1px; }
+.f-V { background: #2da44e; } .f-E { background: #8c959f; } .f-D { background: #cf222e; }
+.legenda { font-size: 13px; color: #59636e; margin-top: 12px; }
+.legenda span.cor { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin: 0 4px 0 14px; }
+.nota { font-size: 13px; color: #59636e; margin-top: 10px; }
+ul.lista { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); list-style: none; padding: 0; margin: 0; }
+ul.lista li { padding: 10px 14px; border-bottom: 1px solid #eaeef2; }
+a { color: #0969da; text-decoration: none; } a:hover { text-decoration: underline; }
+.voltar { font-size: 13px; margin-bottom: 14px; display: inline-block; }
+td.mand { text-align: right; font-weight: 600; } td.visi { text-align: left; font-weight: 600; }
+td.data { color: #59636e; font-size: 13px; white-space: nowrap; }
+td.pct { width: 64px; } td.fav { font-weight: 700; }
+.barra { display: flex; height: 12px; border-radius: 6px; overflow: hidden; min-width: 140px; }
+.seg-m { background: #1f6feb; } .seg-e { background: #afb8c1; } .seg-v { background: #e16f24; }
+th.c-m { color: #a5c8ff; } th.c-v { color: #ffc8a0; }
+details { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); margin-bottom: 8px; }
+summary { cursor: pointer; padding: 10px 14px; font-weight: 600; }
+details table { font-size: 13px; } details td, details th { padding: 5px 8px; }
+details th { background: #eaeef2; color: #1f2328; }
+td.rot { text-align: left; color: #59636e; }
+td.placar { font-weight: 700; white-space: nowrap; }
+img.escudo { width: 22px; height: 22px; object-fit: contain; vertical-align: middle; margin: -3px 7px 0 0; }
+img.escudo.dir { margin: -3px 0 0 7px; }
+td.time, td.mand, td.visi { white-space: nowrap; }
+td.ok { background: #dafbe1 !important; color: #116329; box-shadow: inset 0 0 0 2px #2da44e; }
+td.erro { background: #ffebe9 !important; color: #a40e26; box-shadow: inset 0 0 0 2px #cf222e; }
+td.destaque { font-size: 20px; font-weight: 700; width: 90px; }
+.grade { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+@media (max-width: 760px) { .grade { grid-template-columns: 1fr; } }
+.caixa h3 { font-size: 15px; margin: 0; padding: 10px 12px; }
+td.num { text-align: right; white-space: nowrap; width: 58px; }
+td.barra-c { width: 30%; }
+.bfundo { background: #eaeef2; border-radius: 4px; height: 9px; min-width: 50px; }
+.bval { height: 9px; border-radius: 4px; }
+tr.zero td { color: #8c959f; }
+.grade th { white-space: nowrap; }
+.nota.pad { padding: 0 12px 12px; }
+.grafico { margin-bottom: 18px; }
+.grafico .nota.pad { margin-top: 0; }
+.area-grafico { position: relative; padding: 0 8px 4px; }
+.area-grafico svg { width: 100%; height: auto; display: block; }
+.area-grafico svg text { font-size: 12px; fill: #59636e; }
+.linha-grade { stroke: #eaeef2; } .base { stroke: #8c959f; }
+.serie, .guia, .marcador { pointer-events: none; }
+.marcador { stroke: #fff; stroke-width: 2; }
+.dica { position: absolute; display: none; pointer-events: none; background: #fff; border: 1px solid #d0d7de;
+  border-radius: 6px; padding: 6px 9px; font-size: 13px; box-shadow: 0 2px 8px rgba(0,0,0,.15); white-space: nowrap; }
+.dica img { width: 18px; height: 18px; object-fit: contain; vertical-align: -4px; margin-right: 5px; }
+.selecao { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 18px; }
+.selecao button { font: inherit; font-size: 13px; color: #1f2328; background: #fff; border: 1px solid #d0d7de;
+  border-radius: 14px; padding: 3px 10px 3px 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+.selecao button:hover { background: #f6f8fa; }
+.selecao button img { width: 18px; height: 18px; object-fit: contain; }
+.selecao button[aria-pressed=true] { font-weight: 600; }
+.selecao button.limpar { padding-left: 10px; color: #59636e; }
+details.dados { box-shadow: none; border-top: 1px solid #eaeef2; border-radius: 0; margin: 0; }
+details.dados summary { font-weight: 400; font-size: 13px; color: #0969da; }
+.rolagem { overflow-x: auto; } details.dados td { padding: 4px 6px; }
+</style>
+</head>
+<body>
+<div class="conteudo">
+<a class="voltar" href="index.html">&larr; P&aacute;gina inicial</a>
+<h1>Evolu&ccedil;&atilde;o dos times &mdash; antes da rodada 2</h1>
+<div class="sub">Brasileir&atilde;o S&eacute;rie A 2026 &middot; gerado em 15/12/2026 23:23</div>
+<div class="nota">Cada linha &eacute; um time, identificado pelo escudo no fim da linha. Passe o mouse sobre uma linha para ver os valores; clique numa linha, num escudo ou nos bot&otilde;es abaixo para destacar at&eacute; 3 times em todos os gr&aacute;ficos.</div>
+<div id="selecao" class="selecao"></div>
+<div id="graficos"></div>
+<script>window.DADOS_EVOLUCAO = {"times":[{"nome":"Athletico-PR","escudo":"../escudos/athletico-pr.png"},{"nome":"Atl\u00e9tico-MG","escudo":"../escudos/atletico-mg.png"},{"nome":"Bahia","escudo":"../escudos/bahia.png"},{"nome":"Botafogo","escudo":"../escudos/botafogo.png"},{"nome":"Bragantino","escudo":"../escudos/bragantino.png"},{"nome":"Chapecoense","escudo":"../escudos/chapecoense.png"},{"nome":"Corinthians","escudo":"../escudos/corinthians.png"},{"nome":"Coritiba","escudo":"../escudos/coritiba.png"},{"nome":"Cruzeiro","escudo":"../escudos/cruzeiro.png"},{"nome":"Flamengo","escudo":"../escudos/flamengo.png"},{"nome":"Fluminense","escudo":"../escudos/fluminense.png"},{"nome":"Gr\u00eamio","escudo":"../escudos/gremio.png"},{"nome":"Internacional","escudo":"../escudos/internacional.png"},{"nome":"Mirassol","escudo":"../escudos/mirassol.png"},{"nome":"Palmeiras","escudo":"../escudos/palmeiras.png"},{"nome":"Remo","escudo":"../escudos/remo.png"},{"nome":"Santos","escudo":"../escudos/santos.png"},{"nome":"S\u00e3o Paulo","escudo":"../escudos/sao-paulo.png"},{"nome":"Vasco","escudo":"../escudos/vasco.png"},{"nome":"Vit\u00f3ria","escudo":"../escudos/vitoria.png"}],"graficos":[{"id":"posicao","titulo":"Posi&ccedil;&atilde;o","nota":"Posi&ccedil;&atilde;o na classifica&ccedil;&atilde;o no in&iacute;cio de cada rodada (times empatados em todos os crit&eacute;rios dividem a posi&ccedil;&atilde;o).","tipo":"pos","rodadas":[2],"valores":[[8.00000],[10.0000],[4.00000],[1.00000],[8.00000],[2.00000],[12.0000],[16.0000],[20.0000],[12.0000],[4.00000],[12.0000],[16.0000],[4.00000],[10.0000],[19.0000],[18.0000],[4.00000],[12.0000],[3.00000]]},{"id":"campeao","titulo":"Chance de ser campe&atilde;o","nota":"Resultado das simula&ccedil;&otilde;es feitas antes de cada rodada.","tipo":"pct","rodadas":[1,2],"valores":[[0.0180550,0.0340250],[0.0295450,0.0282300],[0.0466950,0.0863700],[0.0332700,0.0580800],[0.0221800,0.0397350],[0.00195500,0.00419500],[0.0471400,0.0316300],[0.00536500,0.00345500],[0.157720,0.131310],[0.241030,0.181925],[0.0541200,0.0732750],[0.0153900,0.0108700],[0.00631500,0.00389500],[0.00676000,0.0135100],[0.211770,0.201435],[0.00125000,0.000870000],[0.0329850,0.0220950],[0.0164900,0.0316800],[0.0459500,0.0345250],[0.00601500,0.00889000]]},{"id":"libertadores","titulo":"Chance de Libertadores (1&ordm; ao 6&ordm;)","nota":"Resultado das simula&ccedil;&otilde;es feitas antes de cada rodada.","tipo":"pct","rodadas":[1,2],"valores":[[0.217520,0.301945],[0.292720,0.270980],[0.382605,0.492170],[0.311380,0.402890],[0.247370,0.327200],[0.0503550,0.0812350],[0.378770,0.281580],[0.104905,0.0689500],[0.659915,0.586985],[0.753625,0.667035],[0.404075,0.450200],[0.194810,0.151160],[0.115420,0.0747100],[0.122515,0.179025],[0.722890,0.691285],[0.0366800,0.0276000],[0.315375,0.228475],[0.203370,0.287335],[0.375710,0.299395],[0.109990,0.129845]]},{"id":"sulamericana","titulo":"Chance de Sul-Americana (7&ordm; ao 12&ordm;)","nota":"Resultado das simula&ccedil;&otilde;es feitas antes de cada rodada.","tipo":"pct","rodadas":[1,2],"valores":[[0.344760,0.363160],[0.360925,0.357190],[0.358360,0.329740],[0.364785,0.351890],[0.354635,0.360645],[0.183800,0.240975],[0.358370,0.352350],[0.272755,0.213205],[0.249335,0.285675],[0.189920,0.242600],[0.353370,0.342410],[0.338865,0.304600],[0.280160,0.221045],[0.287270,0.330780],[0.210215,0.229560],[0.153915,0.124550],[0.367205,0.344385],[0.336315,0.358875],[0.359785,0.353010],[0.275255,0.293355]]},{"id":"rebaixado","titulo":"Chance de rebaixamento","nota":"Resultado das simula&ccedil;&otilde;es feitas antes de cada rodada.","tipo":"pct","rodadas":[1,2],"valores":[[0.196585,0.127405],[0.137500,0.149230],[0.0905250,0.0520300],[0.125720,0.0819350],[0.169530,0.114315],[0.510470,0.399130],[0.0919200,0.149520],[0.345430,0.450800],[0.0223200,0.0348350],[0.0121550,0.0220950],[0.0835950,0.0654250],[0.215350,0.275650],[0.328680,0.433090],[0.316285,0.227400],[0.0152350,0.0183400],[0.574325,0.636430],[0.120050,0.187290],[0.212135,0.139930],[0.0935200,0.138875],[0.338670,0.296275]]}]};</script>
+<script>
+// Graficos da pagina de evolucao (rodada_NN_evolucao.html).
+// Os dados vem de window.DADOS_EVOLUCAO, gerado por HtmlEvolucao.java.
+// Este arquivo e copiado para dentro do HTML; para mudar os graficos, edite aqui e rode o programa.
+(function () {
+  var D = window.DADOS_EVOLUCAO;
+  var NS = 'http://www.w3.org/2000/svg';
+  var W = 900, H = 400, M = { e: 46, d: 92, t: 14, b: 40 }; // largura, altura, margens
+  var X0 = M.e, X1 = W - M.d, Y0 = M.t, Y1 = H - M.b;
+  // Times destacados: cores fixas (paleta validada para daltonismo); cada time guarda a sua cor
+  var CORES = ['#257de0', '#f47230', '#00b894'];
+  var CINZA = '#b8bfc7', CINZA_ATIVO = '#424a53';
+  var slotDoTime = {};          // time -> indice da cor
+  var ordemSelecao = [];        // ordem em que foram selecionados (para trocar o mais antigo)
+  var ativo = -1;               // time sob o mouse
+  var graficos = [];
+
+  function el(nome, attrs, pai) {
+    var e = document.createElementNS(NS, nome);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (pai) pai.appendChild(e);
+    return e;
+  }
+
+  function formata(v, tipo) {
+    if (v === null || v === undefined) return '-';
+    if (tipo === 'pos') return Math.round(v) + '\u00ba';
+    if (v <= 0) return '0%';
+    if (v >= 1) return '100%';
+    if (v < 0.0005) return '<0,1%';
+    if (v >= 0.9995) return '>99,9%';
+    return (v * 100).toFixed(1).replace('.', ',') + '%';
+  }
+
+  function rotuloRodada(r) { return r > 38 ? 'Final' : String(r); }
+  function textoRodada(r) { return r > 38 ? 'Final do campeonato' : 'Antes da rodada ' + r; }
+
+  // ------------------------------------------------------------------
+  // Desenho de um grafico
+  // ------------------------------------------------------------------
+  function desenha(g, container) {
+    var caixa = document.createElement('div');
+    caixa.className = 'caixa grafico';
+    caixa.innerHTML = '<h3>' + g.titulo + '</h3><div class="nota pad">' + g.nota + '</div>';
+    container.appendChild(caixa);
+    if (g.rodadas.length === 0) {
+      caixa.insertAdjacentHTML('beforeend', '<div class="nota pad">Sem dados ainda.</div>');
+      return;
+    }
+    var area = document.createElement('div');
+    area.className = 'area-grafico';
+    caixa.appendChild(area);
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': caixa.querySelector('h3').textContent });
+    area.appendChild(svg);
+    var dica = document.createElement('div');
+    dica.className = 'dica';
+    area.appendChild(dica);
+
+    // Escalas
+    var rMin = g.rodadas[0], rMax = g.rodadas[g.rodadas.length - 1];
+    var xMin = rMin === rMax ? rMin - 0.5 : rMin, xMax = rMin === rMax ? rMax + 0.5 : rMax;
+    var nTimes = D.times.length;
+    function px(r) { return X0 + (r - xMin) / (xMax - xMin) * (X1 - X0); }
+    // Posicao: 1o lugar no alto. Chance: 0% embaixo, 100% no alto.
+    function py(v) {
+      if (g.tipo === 'pos') return Y0 + (v - 1) / (nTimes - 1) * (Y1 - Y0);
+      return Y1 - v * (Y1 - Y0);
+    }
+
+    // Grade e eixos (discretos)
+    var grade = el('g', { 'class': 'grade-eixo' }, svg);
+    var marcas = g.tipo === 'pos' ? [1, 5, 10, 15, nTimes] : [0, 0.25, 0.5, 0.75, 1];
+    marcas.forEach(function (v) {
+      var base = g.tipo === 'pct' && v === 0;
+      el('line', { x1: X0, x2: X1, y1: py(v), y2: py(v), 'class': base ? 'base' : 'linha-grade' }, grade);
+      var t = el('text', { x: X0 - 8, y: py(v) + 4, 'text-anchor': 'end' }, grade);
+      t.textContent = g.tipo === 'pct' ? Math.round(v * 100) + '%' : v + '\u00ba';
+    });
+    var passoX = Math.max(1, Math.ceil(g.rodadas.length / 19));
+    g.rodadas.forEach(function (r, i) {
+      if (i % passoX !== 0 && i !== g.rodadas.length - 1) return;
+      var t = el('text', { x: px(r), y: Y1 + 18, 'text-anchor': 'middle' }, grade);
+      t.textContent = rotuloRodada(r);
+    });
+    var tx = el('text', { x: (X0 + X1) / 2, y: H - 4, 'text-anchor': 'middle', 'class': 'titulo-eixo' }, grade);
+    tx.textContent = 'Antes da rodada';
+
+    // Linhas dos times
+    var camadaLinhas = el('g', {}, svg);
+    var linhas = [], finais = [];
+    D.times.forEach(function (time, i) {
+      // Trechos entre rodadas seguidas: linha continua. Trechos que pulam rodadas sem dados
+      // (ex.: rodadas nao simuladas): linha tracejada.
+      var d = '', dTracejado = '', ultimo = null, rodadaAnterior = null;
+      g.valores[i].forEach(function (v, k) {
+        if (v === null) return;
+        var ponto = px(g.rodadas[k]).toFixed(1) + ',' + py(v).toFixed(1);
+        if (ultimo && g.rodadas[k] - rodadaAnterior > 1) {
+          dTracejado += 'M' + ultimo.x.toFixed(1) + ',' + ultimo.y.toFixed(1) + 'L' + ponto;
+          d += 'M' + ponto;
+        } else {
+          d += (d ? 'L' : 'M') + ponto;
+        }
+        ultimo = { x: px(g.rodadas[k]), y: py(v) };
+        rodadaAnterior = g.rodadas[k];
+      });
+      var grupo = el('g', { 'class': 'serie' }, camadaLinhas);
+      var linha = el('path', { d: d, fill: 'none', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, grupo);
+      var tracejado = el('path', { d: dTracejado, fill: 'none', 'stroke-dasharray': '4 4' }, grupo);
+      // Ponto isolado (sem trecho continuo dos dois lados): desenha um pequeno marcador
+      var ponto = el('circle', { cx: ultimo ? ultimo.x : -10, cy: ultimo ? ultimo.y : -10, r: 3 }, grupo);
+      ponto.style.display = (g.valores[i].filter(function (v) { return v !== null; }).length === 1) ? '' : 'none';
+      linhas.push({ grupo: grupo, linha: linha, tracejado: tracejado, ponto: ponto });
+      finais.push(ultimo);
+    });
+
+    // Escudos no fim das linhas, afastados para nao se sobreporem. Ficam em duas colunas
+    // alternadas: escudos vizinhos podem ficar mais proximos na vertical (metade do espaco).
+    var n = D.times.length;
+    var espaco = Math.min(19, (Y1 - Y0 + 10) / Math.ceil(n / 2)); // distancia entre escudos da mesma coluna
+    var tam = Math.min(16, espaco - 2);
+    var meio = espaco / 2;                                         // distancia entre escudos vizinhos
+    var rotulos = [];
+    D.times.forEach(function (time, i) { if (finais[i]) rotulos.push({ i: i, y: finais[i].y, alvo: finais[i].y }); });
+    rotulos.sort(function (a, b) { return a.y - b.y || a.i - b.i; });
+    var topo = Y0 - 4 + tam / 2, fundo = Y1 + 4 - tam / 2;
+    for (var k = 0; k < rotulos.length; k++) {
+      rotulos[k].y = Math.max(rotulos[k].y, topo, k > 0 ? rotulos[k - 1].y + meio : topo);
+    }
+    for (k = rotulos.length - 1; k >= 0; k--) {
+      rotulos[k].y = Math.min(rotulos[k].y, k < rotulos.length - 1 ? rotulos[k + 1].y - meio : fundo);
+    }
+    rotulos.forEach(function (rot, k) { rot.coluna = k % 2; });
+    var camadaEscudos = el('g', {}, svg);
+    var escudos = [];
+    rotulos.forEach(function (rot) {
+      var time = D.times[rot.i], fim = finais[rot.i];
+      var xEscudo = X1 + 34 + rot.coluna * (tam + 6);
+      var grupo = el('g', { 'class': 'rotulo' }, camadaEscudos);
+      var guia = el('path', { d: 'M' + (fim.x + 3) + ',' + fim.y + 'L' + (X1 + 14) + ',' + fim.y + 'L' + (xEscudo - 3) + ',' + rot.y,
+        fill: 'none', 'class': 'guia' }, grupo);
+      if (time.escudo) {
+        el('image', { href: time.escudo, x: xEscudo, y: rot.y - tam / 2, width: tam, height: tam }, grupo);
+      }
+      var nome = el('text', { x: xEscudo, y: rot.y + 4, 'class': 'nome-rotulo', 'font-size': 9 }, grupo);
+      nome.textContent = time.escudo ? '' : time.nome.substring(0, 3).toUpperCase();
+      var alvoClique = el('rect', { x: xEscudo - 1, y: rot.y - tam / 2 - 1, width: tam + 2, height: tam + 2, fill: 'transparent' }, grupo);
+      var titulo = el('title', {}, alvoClique);
+      titulo.textContent = time.nome + ': ' + formata(g.valores[rot.i][lastIndex(g.valores[rot.i])], g.tipo);
+      alvoClique.style.cursor = 'pointer';
+      alvoClique.addEventListener('mouseenter', function () { ativo = rot.i; atualiza(); });
+      alvoClique.addEventListener('mouseleave', function () { ativo = -1; atualiza(); });
+      alvoClique.addEventListener('click', function () { alterna(rot.i); });
+      escudos[rot.i] = { grupo: grupo, guia: guia };
+    });
+
+    // Camada de interacao: ponto mais proximo do mouse
+    var marcador = el('circle', { r: 5, 'class': 'marcador' }, svg);
+    marcador.style.display = 'none';
+    var cobertura = el('rect', { x: X0 - 6, y: Y0 - 6, width: X1 - X0 + 12, height: Y1 - Y0 + 12, fill: 'transparent' }, svg);
+    var maisProximo = -1;
+    cobertura.addEventListener('mousemove', function (ev) {
+      var p = svg.createSVGPoint(); p.x = ev.clientX; p.y = ev.clientY;
+      var c = p.matrixTransform(svg.getScreenCTM().inverse());
+      var melhor = null;
+      D.times.forEach(function (time, i) {
+        g.valores[i].forEach(function (v, k) {
+          if (v === null) return;
+          var dx = px(g.rodadas[k]) - c.x, dy = py(v) - c.y, dist = dx * dx + dy * dy;
+          if (!melhor || dist < melhor.dist) melhor = { dist: dist, i: i, k: k, v: v };
+        });
+      });
+      if (!melhor) return;
+      maisProximo = melhor.i;
+      ativo = melhor.i;
+      var mx = px(g.rodadas[melhor.k]), my = py(melhor.v);
+      marcador.setAttribute('cx', mx); marcador.setAttribute('cy', my);
+      marcador.style.display = '';
+      var time = D.times[melhor.i];
+      dica.innerHTML = (time.escudo ? '<img src="' + time.escudo + '" alt="">' : '') + '<b>' + time.nome + '</b><br>'
+        + textoRodada(g.rodadas[melhor.k]) + ': <b>' + formata(melhor.v, g.tipo) + '</b>';
+      var escala = area.clientWidth / W;
+      dica.style.display = 'block';
+      var esquerda = mx * escala + 12;
+      if (esquerda + dica.offsetWidth > area.clientWidth) esquerda = mx * escala - dica.offsetWidth - 12;
+      dica.style.left = esquerda + 'px';
+      dica.style.top = Math.max(0, my * escala - dica.offsetHeight - 10) + 'px';
+      atualiza();
+    });
+    cobertura.addEventListener('mouseleave', function () {
+      ativo = -1; maisProximo = -1;
+      marcador.style.display = 'none'; dica.style.display = 'none';
+      atualiza();
+    });
+    cobertura.addEventListener('click', function () { if (maisProximo >= 0) alterna(maisProximo); });
+    cobertura.style.cursor = 'pointer';
+
+    // Tabela com os numeros (alternativa ao grafico)
+    var det = document.createElement('details');
+    det.className = 'dados';
+    var html = '<summary>Ver os dados em tabela</summary><div class="rolagem"><table><tr><th class="time">Time</th>';
+    g.rodadas.forEach(function (r) { html += '<th>' + rotuloRodada(r) + '</th>'; });
+    html += '</tr>';
+    D.times.forEach(function (time, i) {
+      html += '<tr><td class="time">' + (time.escudo ? '<img class="escudo" src="' + time.escudo + '" alt="">' : '') + time.nome + '</td>';
+      g.valores[i].forEach(function (v) { html += '<td>' + formata(v, g.tipo) + '</td>'; });
+      html += '</tr>';
+    });
+    det.innerHTML = html + '</table></div>';
+    caixa.appendChild(det);
+
+    graficos.push({ linhas: linhas, escudos: escudos, marcador: marcador, camadaLinhas: camadaLinhas });
+  }
+
+  function lastIndex(serie) {
+    for (var k = serie.length - 1; k >= 0; k--) if (serie[k] !== null) return k;
+    return 0;
+  }
+
+  // ------------------------------------------------------------------
+  // Destaque e selecao (valem para todos os graficos ao mesmo tempo)
+  // ------------------------------------------------------------------
+  function alterna(i) {
+    if (slotDoTime[i] !== undefined) {
+      delete slotDoTime[i];
+      ordemSelecao.splice(ordemSelecao.indexOf(i), 1);
+    } else {
+      var usados = Object.keys(slotDoTime).map(function (k) { return slotDoTime[k]; });
+      var livre = [0, 1, 2].filter(function (s) { return usados.indexOf(s) < 0; })[0];
+      if (livre === undefined) { // ja ha 3: sai o mais antigo e o novo fica com a cor dele
+        var antigo = ordemSelecao.shift();
+        livre = slotDoTime[antigo];
+        delete slotDoTime[antigo];
+      }
+      slotDoTime[i] = livre;
+      ordemSelecao.push(i);
+    }
+    atualiza();
+  }
+
+  function atualiza() {
+    var algumDestaque = ativo >= 0 || ordemSelecao.length > 0;
+    graficos.forEach(function (gr) {
+      var frente = [];
+      gr.linhas.forEach(function (s, i) {
+        var slot = slotDoTime[i];
+        var cor = CINZA, largura = 1.6, opacidade = algumDestaque ? 0.35 : 1;
+        if (slot !== undefined) { cor = CORES[slot]; largura = 3; opacidade = 1; frente.push(i); }
+        if (i === ativo) { if (slot === undefined) cor = CINZA_ATIVO; largura = 3.2; opacidade = 1; }
+        s.linha.setAttribute('stroke', cor);
+        s.linha.setAttribute('stroke-width', largura);
+        s.tracejado.setAttribute('stroke', cor);
+        s.tracejado.setAttribute('stroke-width', Math.max(1.2, largura - 0.8));
+        s.grupo.setAttribute('opacity', opacidade);
+        s.ponto.setAttribute('fill', cor);
+        var esc = gr.escudos[i];
+        if (esc) {
+          esc.grupo.setAttribute('opacity', slot !== undefined || i === ativo || !algumDestaque ? 1 : 0.3);
+          esc.guia.setAttribute('stroke', slot !== undefined ? cor : (i === ativo ? CINZA_ATIVO : '#d0d7de'));
+          esc.guia.setAttribute('stroke-width', slot !== undefined || i === ativo ? 1.6 : 1);
+        }
+      });
+      // Destacados por cima dos demais
+      frente.forEach(function (i) { gr.camadaLinhas.appendChild(gr.linhas[i].grupo); });
+      if (ativo >= 0) gr.camadaLinhas.appendChild(gr.linhas[ativo].grupo);
+      gr.marcador.setAttribute('fill', ativo >= 0 && slotDoTime[ativo] !== undefined ? CORES[slotDoTime[ativo]] : CINZA_ATIVO);
+    });
+    // Botoes de selecao
+    document.querySelectorAll('#selecao button[data-time]').forEach(function (b) {
+      var i = +b.getAttribute('data-time'), slot = slotDoTime[i];
+      b.setAttribute('aria-pressed', slot !== undefined);
+      b.style.borderColor = slot !== undefined ? CORES[slot] : '';
+      b.style.boxShadow = slot !== undefined ? 'inset 0 0 0 1px ' + CORES[slot] : '';
+    });
+  }
+
+  // ------------------------------------------------------------------
+  // Monta a pagina
+  // ------------------------------------------------------------------
+  var selecao = document.getElementById('selecao');
+  D.times.forEach(function (time, i) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('data-time', i);
+    b.innerHTML = (time.escudo ? '<img src="' + time.escudo + '" alt="">' : '') + time.nome;
+    b.addEventListener('click', function () { alterna(i); });
+    selecao.appendChild(b);
+  });
+  var limpar = document.createElement('button');
+  limpar.type = 'button';
+  limpar.className = 'limpar';
+  limpar.textContent = 'Limpar destaque';
+  limpar.addEventListener('click', function () { slotDoTime = {}; ordemSelecao = []; atualiza(); });
+  selecao.appendChild(limpar);
+
+  var container = document.getElementById('graficos');
+  D.graficos.forEach(function (g) { desenha(g, container); });
+  atualiza();
+})();
+
+</script>
+</div>
+</body>
+</html>

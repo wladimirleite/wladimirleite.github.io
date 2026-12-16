@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%E2%9A%BD</text></svg>">
+<title>Rodadas anteriores</title>
+<style>
+body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f4f5f7; color: #1f2328; }
+.conteudo { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 26px; margin: 0 0 4px; }
+h2 { font-size: 18px; margin: 28px 0 10px; }
+.sub { color: #59636e; font-size: 14px; margin-bottom: 20px; }
+.caixa { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); overflow: hidden; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th { background: #24292f; color: #fff; font-weight: 600; padding: 8px 6px; }
+td { padding: 7px 6px; border-bottom: 1px solid #eaeef2; text-align: center; font-variant-numeric: tabular-nums; }
+tr:hover td { background: #f6f8fa; }
+td.time, th.time { text-align: left; }
+td.time { font-weight: 600; }
+td.pts { font-weight: 700; }
+.pos { display: inline-block; width: 26px; height: 26px; line-height: 26px; border-radius: 50%; font-weight: 700; }
+.z-lib .pos { background: #1f6feb; color: #fff; }
+.z-pre .pos { background: #79b8ff; color: #0b2a4a; }
+.z-sul .pos { background: #2da44e; color: #fff; }
+.z-reb .pos { background: #cf222e; color: #fff; }
+.forma span { display: inline-block; width: 18px; height: 18px; line-height: 18px; border-radius: 50%;
+  color: #fff; font-size: 11px; font-weight: 700; margin: 0 1px; }
+.f-V { background: #2da44e; } .f-E { background: #8c959f; } .f-D { background: #cf222e; }
+.legenda { font-size: 13px; color: #59636e; margin-top: 12px; }
+.legenda span.cor { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin: 0 4px 0 14px; }
+.nota { font-size: 13px; color: #59636e; margin-top: 10px; }
+ul.lista { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); list-style: none; padding: 0; margin: 0; }
+ul.lista li { padding: 10px 14px; border-bottom: 1px solid #eaeef2; }
+a { color: #0969da; text-decoration: none; } a:hover { text-decoration: underline; }
+.voltar { font-size: 13px; margin-bottom: 14px; display: inline-block; }
+td.mand { text-align: right; font-weight: 600; } td.visi { text-align: left; font-weight: 600; }
+td.data { color: #59636e; font-size: 13px; white-space: nowrap; }
+td.pct { width: 64px; } td.fav { font-weight: 700; }
+.barra { display: flex; height: 12px; border-radius: 6px; overflow: hidden; min-width: 140px; }
+.seg-m { background: #1f6feb; } .seg-e { background: #afb8c1; } .seg-v { background: #e16f24; }
+th.c-m { color: #a5c8ff; } th.c-v { color: #ffc8a0; }
+details { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); margin-bottom: 8px; }
+summary { cursor: pointer; padding: 10px 14px; font-weight: 600; }
+details table { font-size: 13px; } details td, details th { padding: 5px 8px; }
+details th { background: #eaeef2; color: #1f2328; }
+td.rot { text-align: left; color: #59636e; }
+td.placar { font-weight: 700; white-space: nowrap; }
+img.escudo { width: 22px; height: 22px; object-fit: contain; vertical-align: middle; margin: -3px 7px 0 0; }
+img.escudo.dir { margin: -3px 0 0 7px; }
+td.time, td.mand, td.visi { white-space: nowrap; }
+td.ok { background: #dafbe1 !important; color: #116329; box-shadow: inset 0 0 0 2px #2da44e; }
+td.erro { background: #ffebe9 !important; color: #a40e26; box-shadow: inset 0 0 0 2px #cf222e; }
+td.destaque { font-size: 20px; font-weight: 700; width: 90px; }
+.grade { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+@media (max-width: 760px) { .grade { grid-template-columns: 1fr; } }
+.caixa h3 { font-size: 15px; margin: 0; padding: 10px 12px; }
+td.num { text-align: right; white-space: nowrap; width: 58px; }
+td.barra-c { width: 30%; }
+.bfundo { background: #eaeef2; border-radius: 4px; height: 9px; min-width: 50px; }
+.bval { height: 9px; border-radius: 4px; }
+tr.zero td { color: #8c959f; }
+.grade th { white-space: nowrap; }
+.nota.pad { padding: 0 12px 12px; }
+.grafico { margin-bottom: 18px; }
+.grafico .nota.pad { margin-top: 0; }
+.area-grafico { position: relative; padding: 0 8px 4px; }
+.area-grafico svg { width: 100%; height: auto; display: block; }
+.area-grafico svg text { font-size: 12px; fill: #59636e; }
+.linha-grade { stroke: #eaeef2; } .base { stroke: #8c959f; }
+.serie, .guia, .marcador { pointer-events: none; }
+.marcador { stroke: #fff; stroke-width: 2; }
+.dica { position: absolute; display: none; pointer-events: none; background: #fff; border: 1px solid #d0d7de;
+  border-radius: 6px; padding: 6px 9px; font-size: 13px; box-shadow: 0 2px 8px rgba(0,0,0,.15); white-space: nowrap; }
+.dica img { width: 18px; height: 18px; object-fit: contain; vertical-align: -4px; margin-right: 5px; }
+.selecao { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 18px; }
+.selecao button { font: inherit; font-size: 13px; color: #1f2328; background: #fff; border: 1px solid #d0d7de;
+  border-radius: 14px; padding: 3px 10px 3px 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+.selecao button:hover { background: #f6f8fa; }
+.selecao button img { width: 18px; height: 18px; object-fit: contain; }
+.selecao button[aria-pressed=true] { font-weight: 600; }
+.selecao button.limpar { padding-left: 10px; color: #59636e; }
+details.dados { box-shadow: none; border-top: 1px solid #eaeef2; border-radius: 0; margin: 0; }
+details.dados summary { font-weight: 400; font-size: 13px; color: #0969da; }
+.rolagem { overflow-x: auto; } details.dados td { padding: 4px 6px; }
+.sub.rodada { font-size: 18px; font-weight: 600; color: #1f2328; margin: 10px 0 18px; }
+.atalhos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 26px; }
+@media (max-width: 600px) { .atalhos { grid-template-columns: 1fr; } }
+a.atalho { display: flex; align-items: center; gap: 14px; background: #fff; border-radius: 10px; padding: 16px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.12); color: #1f2328; transition: box-shadow .15s, transform .15s; }
+a.atalho:hover { text-decoration: none; box-shadow: 0 4px 14px rgba(0,0,0,.16); transform: translateY(-1px); }
+.icone { flex: none; width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; }
+.icone svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icone svg .cheio { fill: currentColor; stroke: none; }
+.i-previsao { background: #1f6feb; } .i-simulacao { background: #e16f24; }
+.i-classificacao { background: #2da44e; } .i-evolucao { background: #8250df; }
+a.atalho b { display: block; font-size: 17px; margin-bottom: 2px; } a.atalho small { color: #59636e; font-size: 13px; }
+.secundario { font-size: 14px; }
+ul.lista li b { display: inline-block; min-width: 170px; }
+ul.lista li a { margin-right: 14px; }
+</style>
+</head>
+<body>
+<div class="conteudo">
+<a class="voltar" href="index.html">&larr; P&aacute;gina inicial</a>
+<h1>Rodadas anteriores</h1>
+<div class="sub">Brasileir&atilde;o S&eacute;rie A 2026 &middot; gerado em 16/12/2026 10:40</div>
+<ul class="lista">
+<li><b>Antes da rodada 34</b> <a href="rodada_34_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_34_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_34_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_34_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 33</b> <a href="rodada_33_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_33_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_33_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_33_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 32</b> <a href="rodada_32_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_32_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_32_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_32_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 31</b> <a href="rodada_31_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_31_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_31_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_31_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 30</b> <a href="rodada_30_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_30_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_30_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_30_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 29</b> <a href="rodada_29_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_29_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_29_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_29_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 28</b> <a href="rodada_28_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_28_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_28_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_28_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 27</b> <a href="rodada_27_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_27_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_27_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_27_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 26</b> <a href="rodada_26_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_26_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_26_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_26_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 25</b> <a href="rodada_25_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_25_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_25_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_25_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 24</b> <a href="rodada_24_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_24_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_24_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_24_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 23</b> <a href="rodada_23_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_23_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_23_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_23_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 22</b> <a href="rodada_22_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_22_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_22_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_22_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 21</b> <a href="rodada_21_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_21_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_21_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_21_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 20</b> <a href="rodada_20_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_20_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_20_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_20_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 19</b> <a href="rodada_19_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_19_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_19_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_19_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 18</b> <a href="rodada_18_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_18_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_18_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_18_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 17</b> <a href="rodada_17_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_17_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_17_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_17_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 16</b> <a href="rodada_16_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_16_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_16_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_16_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 15</b> <a href="rodada_15_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_15_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_15_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_15_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 14</b> <a href="rodada_14_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_14_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_14_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_14_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 13</b> <a href="rodada_13_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_13_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_13_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_13_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 12</b> <a href="rodada_12_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_12_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_12_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_12_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 11</b> <a href="rodada_11_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_11_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_11_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_11_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 10</b> <a href="rodada_10_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_10_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_10_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_10_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 9</b> <a href="rodada_09_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_09_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_09_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_09_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 8</b> <a href="rodada_08_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_08_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_08_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_08_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 7</b> <a href="rodada_07_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_07_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_07_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_07_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 6</b> <a href="rodada_06_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_06_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_06_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_06_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 5</b> <a href="rodada_05_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_05_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_05_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_05_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 4</b> <a href="rodada_04_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_04_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_04_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_04_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 3</b> <a href="rodada_03_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_03_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_03_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_03_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 2</b> <a href="rodada_02_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_02_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_02_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_02_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+<li><b>Antes da rodada 1</b> <a href="rodada_01_previsao.html">Previs&atilde;o dos jogos</a> <a href="rodada_01_simulacao.html">Simula&ccedil;&atilde;o do campeonato</a> <a href="rodada_01_classificacao.html">Classifica&ccedil;&atilde;o</a> <a href="rodada_01_evolucao.html">Evolu&ccedil;&atilde;o dos times</a></li>
+</ul>
+</div>
+</body>
+</html>

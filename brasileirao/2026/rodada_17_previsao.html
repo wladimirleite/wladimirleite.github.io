@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%E2%9A%BD</text></svg>">
+<title>Previs&atilde;o da rodada 17</title>
+<style>
+body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f4f5f7; color: #1f2328; }
+.conteudo { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 26px; margin: 0 0 4px; }
+h2 { font-size: 18px; margin: 28px 0 10px; }
+.sub { color: #59636e; font-size: 14px; margin-bottom: 20px; }
+.caixa { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); overflow: hidden; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th { background: #24292f; color: #fff; font-weight: 600; padding: 8px 6px; }
+td { padding: 7px 6px; border-bottom: 1px solid #eaeef2; text-align: center; font-variant-numeric: tabular-nums; }
+tr:hover td { background: #f6f8fa; }
+td.time, th.time { text-align: left; }
+td.time { font-weight: 600; }
+td.pts { font-weight: 700; }
+.pos { display: inline-block; width: 26px; height: 26px; line-height: 26px; border-radius: 50%; font-weight: 700; }
+.z-lib .pos { background: #1f6feb; color: #fff; }
+.z-pre .pos { background: #79b8ff; color: #0b2a4a; }
+.z-sul .pos { background: #2da44e; color: #fff; }
+.z-reb .pos { background: #cf222e; color: #fff; }
+.forma span { display: inline-block; width: 18px; height: 18px; line-height: 18px; border-radius: 50%;
+  color: #fff; font-size: 11px; font-weight: 700; margin: 0 1px; }
+.f-V { background: #2da44e; } .f-E { background: #8c959f; } .f-D { background: #cf222e; }
+.legenda { font-size: 13px; color: #59636e; margin-top: 12px; }
+.legenda span.cor { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin: 0 4px 0 14px; }
+.nota { font-size: 13px; color: #59636e; margin-top: 10px; }
+ul.lista { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); list-style: none; padding: 0; margin: 0; }
+ul.lista li { padding: 10px 14px; border-bottom: 1px solid #eaeef2; }
+a { color: #0969da; text-decoration: none; } a:hover { text-decoration: underline; }
+.voltar { font-size: 13px; margin-bottom: 14px; display: inline-block; }
+td.mand { text-align: right; font-weight: 600; } td.visi { text-align: left; font-weight: 600; }
+td.data { color: #59636e; font-size: 13px; white-space: nowrap; }
+td.pct { width: 64px; } td.fav { font-weight: 700; }
+.barra { display: flex; height: 12px; border-radius: 6px; overflow: hidden; min-width: 140px; }
+.seg-m { background: #1f6feb; } .seg-e { background: #afb8c1; } .seg-v { background: #e16f24; }
+th.c-m { color: #a5c8ff; } th.c-v { color: #ffc8a0; }
+details { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); margin-bottom: 8px; }
+summary { cursor: pointer; padding: 10px 14px; font-weight: 600; }
+details table { font-size: 13px; } details td, details th { padding: 5px 8px; }
+details th { background: #eaeef2; color: #1f2328; }
+td.rot { text-align: left; color: #59636e; }
+td.placar { font-weight: 700; white-space: nowrap; }
+img.escudo { width: 22px; height: 22px; object-fit: contain; vertical-align: middle; margin: -3px 7px 0 0; }
+img.escudo.dir { margin: -3px 0 0 7px; }
+td.time, td.mand, td.visi { white-space: nowrap; }
+td.ok { background: #dafbe1 !important; color: #116329; box-shadow: inset 0 0 0 2px #2da44e; }
+td.erro { background: #ffebe9 !important; color: #a40e26; box-shadow: inset 0 0 0 2px #cf222e; }
+td.destaque { font-size: 20px; font-weight: 700; width: 90px; }
+.grade { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+@media (max-width: 760px) { .grade { grid-template-columns: 1fr; } }
+.caixa h3 { font-size: 15px; margin: 0; padding: 10px 12px; }
+td.num { text-align: right; white-space: nowrap; width: 58px; }
+td.barra-c { width: 30%; }
+.bfundo { background: #eaeef2; border-radius: 4px; height: 9px; min-width: 50px; }
+.bval { height: 9px; border-radius: 4px; }
+tr.zero td { color: #8c959f; }
+.grade th { white-space: nowrap; }
+.nota.pad { padding: 0 12px 12px; }
+.grafico { margin-bottom: 18px; }
+.grafico .nota.pad { margin-top: 0; }
+.area-grafico { position: relative; padding: 0 8px 4px; }
+.area-grafico svg { width: 100%; height: auto; display: block; }
+.area-grafico svg text { font-size: 12px; fill: #59636e; }
+.linha-grade { stroke: #eaeef2; } .base { stroke: #8c959f; }
+.serie, .guia, .marcador { pointer-events: none; }
+.marcador { stroke: #fff; stroke-width: 2; }
+.dica { position: absolute; display: none; pointer-events: none; background: #fff; border: 1px solid #d0d7de;
+  border-radius: 6px; padding: 6px 9px; font-size: 13px; box-shadow: 0 2px 8px rgba(0,0,0,.15); white-space: nowrap; }
+.dica img { width: 18px; height: 18px; object-fit: contain; vertical-align: -4px; margin-right: 5px; }
+.selecao { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 18px; }
+.selecao button { font: inherit; font-size: 13px; color: #1f2328; background: #fff; border: 1px solid #d0d7de;
+  border-radius: 14px; padding: 3px 10px 3px 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+.selecao button:hover { background: #f6f8fa; }
+.selecao button img { width: 18px; height: 18px; object-fit: contain; }
+.selecao button[aria-pressed=true] { font-weight: 600; }
+.selecao button.limpar { padding-left: 10px; color: #59636e; }
+details.dados { box-shadow: none; border-top: 1px solid #eaeef2; border-radius: 0; margin: 0; }
+details.dados summary { font-weight: 400; font-size: 13px; color: #0969da; }
+.rolagem { overflow-x: auto; } details.dados td { padding: 4px 6px; }
+.sub.rodada { font-size: 18px; font-weight: 600; color: #1f2328; margin: 10px 0 18px; }
+.atalhos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 26px; }
+@media (max-width: 600px) { .atalhos { grid-template-columns: 1fr; } }
+a.atalho { display: flex; align-items: center; gap: 14px; background: #fff; border-radius: 10px; padding: 16px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.12); color: #1f2328; transition: box-shadow .15s, transform .15s; }
+a.atalho:hover { text-decoration: none; box-shadow: 0 4px 14px rgba(0,0,0,.16); transform: translateY(-1px); }
+.icone { flex: none; width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; }
+.icone svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icone svg .cheio { fill: currentColor; stroke: none; }
+.i-previsao { background: #1f6feb; } .i-simulacao { background: #e16f24; }
+.i-classificacao { background: #2da44e; } .i-evolucao { background: #8250df; }
+a.atalho b { display: block; font-size: 17px; margin-bottom: 2px; } a.atalho small { color: #59636e; font-size: 13px; }
+.secundario { font-size: 14px; }
+ul.lista li b { display: inline-block; min-width: 170px; }
+ul.lista li a { margin-right: 14px; }
+</style>
+</head>
+<body>
+<div class="conteudo">
+<a class="voltar" href="index.html">&larr; P&aacute;gina inicial</a>
+<h1>Previs&atilde;o da rodada 17</h1>
+<div class="sub">Brasileir&atilde;o S&eacute;rie A 2026 &middot; previs&atilde;o feita em 15/12/2026 23:24 com base em 157 jogos (at&eacute; 23/05/2026 17:00) &middot; p&aacute;gina gerado em 16/12/2026 10:40</div>
+<div class="caixa"><table>
+<tr><th>Data</th><th class="time" style="text-align:right">Mandante</th><th class="c-m">Mandante</th><th>Empate</th><th class="c-v">Visitante</th><th class="time">Visitante</th><th>Resultado</th><th></th></tr>
+<tr><td class="data">sáb. 23/05 17:00</td><td class="mand">São Paulo<img class="escudo dir" src="../escudos/sao-paulo.png" alt=""></td><td class="pct fav">35,5%</td><td class="pct erro">33,3%</td><td class="pct">31,2%</td><td class="visi"><img class="escudo" src="../escudos/botafogo.png" alt="">Botafogo</td><td class="placar">1 x 1</td><td><div class="barra"><div class="seg-m" style="width:35.5%"></div><div class="seg-e" style="width:33.3%"></div><div class="seg-v" style="width:31.2%"></div></div></td></tr>
+<tr><td class="data">sáb. 23/05 17:00</td><td class="mand">Vitória<img class="escudo dir" src="../escudos/vitoria.png" alt=""></td><td class="pct fav ok">38,1%</td><td class="pct">31,3%</td><td class="pct">30,6%</td><td class="visi"><img class="escudo" src="../escudos/internacional.png" alt="">Internacional</td><td class="placar">2 x 0</td><td><div class="barra"><div class="seg-m" style="width:38.1%"></div><div class="seg-e" style="width:31.3%"></div><div class="seg-v" style="width:30.6%"></div></div></td></tr>
+<tr><td class="data">sáb. 23/05 19:00</td><td class="mand">Grêmio<img class="escudo dir" src="../escudos/gremio.png" alt=""></td><td class="pct fav ok">42,0%</td><td class="pct">28,0%</td><td class="pct">30,0%</td><td class="visi"><img class="escudo" src="../escudos/santos.png" alt="">Santos</td><td class="placar">3 x 2</td><td><div class="barra"><div class="seg-m" style="width:42.0%"></div><div class="seg-e" style="width:28.0%"></div><div class="seg-v" style="width:30.0%"></div></div></td></tr>
+<tr><td class="data">sáb. 23/05 19:00</td><td class="mand">Mirassol<img class="escudo dir" src="../escudos/mirassol.png" alt=""></td><td class="pct erro">31,8%</td><td class="pct">28,4%</td><td class="pct fav">39,8%</td><td class="visi"><img class="escudo" src="../escudos/fluminense.png" alt="">Fluminense</td><td class="placar">1 x 0</td><td><div class="barra"><div class="seg-m" style="width:31.8%"></div><div class="seg-e" style="width:28.4%"></div><div class="seg-v" style="width:39.8%"></div></div></td></tr>
+<tr><td class="data">sáb. 23/05 21:00</td><td class="mand">Flamengo<img class="escudo dir" src="../escudos/flamengo.png" alt=""></td><td class="pct fav">43,3%</td><td class="pct">27,7%</td><td class="pct erro">29,0%</td><td class="visi"><img class="escudo" src="../escudos/palmeiras.png" alt="">Palmeiras</td><td class="placar">0 x 3</td><td><div class="barra"><div class="seg-m" style="width:43.3%"></div><div class="seg-e" style="width:27.7%"></div><div class="seg-v" style="width:29.0%"></div></div></td></tr>
+<tr><td class="data">dom. 24/05 16:00</td><td class="mand">Cruzeiro<img class="escudo dir" src="../escudos/cruzeiro.png" alt=""></td><td class="pct fav ok">78,9%</td><td class="pct">13,9%</td><td class="pct">7,2%</td><td class="visi"><img class="escudo" src="../escudos/chapecoense.png" alt="">Chapecoense</td><td class="placar">2 x 1</td><td><div class="barra"><div class="seg-m" style="width:78.9%"></div><div class="seg-e" style="width:13.9%"></div><div class="seg-v" style="width:7.2%"></div></div></td></tr>
+<tr><td class="data">dom. 24/05 16:00</td><td class="mand">Remo<img class="escudo dir" src="../escudos/remo.png" alt=""></td><td class="pct">30,0%</td><td class="pct fav">38,8%</td><td class="pct erro">31,2%</td><td class="visi"><img class="escudo" src="../escudos/athletico-pr.png" alt="">Athletico-PR</td><td class="placar">1 x 2</td><td><div class="barra"><div class="seg-m" style="width:30.0%"></div><div class="seg-e" style="width:38.8%"></div><div class="seg-v" style="width:31.2%"></div></div></td></tr>
+<tr><td class="data">dom. 24/05 18:30</td><td class="mand">Corinthians<img class="escudo dir" src="../escudos/corinthians.png" alt=""></td><td class="pct fav ok">45,6%</td><td class="pct">24,1%</td><td class="pct">30,3%</td><td class="visi"><img class="escudo" src="../escudos/atletico-mg.png" alt="">Atlético-MG</td><td class="placar">1 x 0</td><td><div class="barra"><div class="seg-m" style="width:45.6%"></div><div class="seg-e" style="width:24.1%"></div><div class="seg-v" style="width:30.3%"></div></div></td></tr>
+<tr><td class="data">dom. 24/05 20:30</td><td class="mand">Vasco<img class="escudo dir" src="../escudos/vasco.png" alt=""></td><td class="pct fav">45,8%</td><td class="pct">23,2%</td><td class="pct erro">31,0%</td><td class="visi"><img class="escudo" src="../escudos/bragantino.png" alt="">Bragantino</td><td class="placar">0 x 3</td><td><div class="barra"><div class="seg-m" style="width:45.8%"></div><div class="seg-e" style="width:23.2%"></div><div class="seg-v" style="width:31.0%"></div></div></td></tr>
+<tr><td class="data">seg. 25/05 20:00</td><td class="mand">Coritiba<img class="escudo dir" src="../escudos/coritiba.png" alt=""></td><td class="pct fav ok">36,6%</td><td class="pct">32,8%</td><td class="pct">30,6%</td><td class="visi"><img class="escudo" src="../escudos/bahia.png" alt="">Bahia</td><td class="placar">3 x 2</td><td><div class="barra"><div class="seg-m" style="width:36.6%"></div><div class="seg-e" style="width:32.8%"></div><div class="seg-v" style="width:30.6%"></div></div></td></tr>
+</table></div>
+<h2>Jogos atrasados (de rodadas anteriores)</h2>
+<div class="caixa"><table>
+<tr><th>Data</th><th class="time" style="text-align:right">Mandante</th><th class="c-m">Mandante</th><th>Empate</th><th class="c-v">Visitante</th><th class="time">Visitante</th><th>Resultado</th><th></th></tr>
+<tr><td class="data">sex. 17/07 19:30</td><td class="mand">Bahia<img class="escudo dir" src="../escudos/bahia.png" alt=""></td><td class="pct fav ok">67,2%</td><td class="pct">17,3%</td><td class="pct">15,5%</td><td class="visi"><img class="escudo" src="../escudos/chapecoense.png" alt="">Chapecoense</td><td class="placar">2 x 0</td><td><div class="barra"><div class="seg-m" style="width:67.2%"></div><div class="seg-e" style="width:17.3%"></div><div class="seg-v" style="width:15.5%"></div></div></td></tr>
+<tr><td class="data">qui. 23/07 19:30</td><td class="mand">Botafogo<img class="escudo dir" src="../escudos/botafogo.png" alt=""></td><td class="pct fav">56,4%</td><td class="pct erro">20,4%</td><td class="pct">23,2%</td><td class="visi"><img class="escudo" src="../escudos/vitoria.png" alt="">Vitória</td><td class="placar">0 x 0</td><td><div class="barra"><div class="seg-m" style="width:56.4%"></div><div class="seg-e" style="width:20.4%"></div><div class="seg-v" style="width:23.2%"></div></div></td></tr>
+<tr><td class="data">qua. 02/09 19:30</td><td class="mand">Flamengo<img class="escudo dir" src="../escudos/flamengo.png" alt=""></td><td class="pct fav ok">69,4%</td><td class="pct">16,2%</td><td class="pct">14,4%</td><td class="visi"><img class="escudo" src="../escudos/mirassol.png" alt="">Mirassol</td><td class="placar">2 x 0</td><td><div class="barra"><div class="seg-m" style="width:69.4%"></div><div class="seg-e" style="width:16.2%"></div><div class="seg-v" style="width:14.4%"></div></div></td></tr>
+</table></div>
+<h2>Desempenho da previs&atilde;o</h2>
+<div class="caixa"><table>
+<tr><td class="rot">Taxa de acerto</td><td class="destaque">53,8%</td><td class="rot">7 de 13 jogos: o resultado que ocorreu era o mais prov&aacute;vel</td></tr>
+<tr><td class="rot">Score combinado</td><td class="destaque">42,6%</td><td class="rot">probabilidade m&eacute;dia que a previs&atilde;o deu ao resultado que de fato ocorreu (chute aleat&oacute;rio = 33,3%)</td></tr>
+</table></div>
+<div class="legenda"><span class="cor" style="background:#2da44e"></span>resultado ocorrido era o mais prov&aacute;vel<span class="cor" style="background:#cf222e"></span>resultado ocorrido n&atilde;o era o mais prov&aacute;vel</div>
+<h2>Pesos usados (R = 17)</h2>
+<div class="caixa"><table><tr><th>P1 &middot; &uacute;ltimos 5</th><th>P2 &middot; casa/fora</th><th>P3 &middot; pontos</th><th>P4 &middot; posi&ccedil;&atilde;o</th><th>P5 &middot; elenco</th><th>P6 &middot; ano anterior</th><th>DM &middot; dif. mandante</th></tr>
+<tr><td>0,3031</td><td>0,0995</td><td>0,0995</td><td>0,0696</td><td>0,3316</td><td>0,0966</td><td>0,1665</td></tr></table></div>
+<h2>Detalhes do c&aacute;lculo</h2>
+<details><summary><img class="escudo" src="../escudos/sao-paulo.png" alt="">São Paulo x <img class="escudo" src="../escudos/botafogo.png" alt="">Botafogo <span style="font-weight:400;color:#59636e">(rodada 17)</span></summary>
+<table>
+<tr><th class="time">Indicador</th><th>São Paulo</th><th>Botafogo</th><th>Fator mandante</th><th>Fator visitante</th></tr>
+<tr><td class="rot">1. Pontos nos &uacute;ltimos 5 jogos</td><td>4 (5 j)</td><td>8 (5 j)</td><td>0,1112</td><td>0,1920</td></tr>
+<tr><td class="rot">2. Pontos em casa / fora</td><td>16</td><td>10</td><td>0,0600</td><td>0,0395</td></tr>
+<tr><td class="rot">3. Pontos</td><td>24</td><td>21</td><td>0,0531</td><td>0,0464</td></tr>
+<tr><td class="rot">4. Posi&ccedil;&atilde;o</td><td>4&ordm;</td><td>9&ordm;</td><td>0,0404</td><td>0,0292</td></tr>
+<tr><td class="rot">5. Nota de elenco</td><td>2129,4</td><td>3103,3</td><td>0,1395</td><td>0,1922</td></tr>
+<tr><td class="rot">6. Posi&ccedil;&atilde;o no ano anterior</td><td>8&ordm;</td><td>6&ordm;</td><td>0,0451</td><td>0,0515</td></tr>
+<tr><td class="rot">7. Empates nos &uacute;ltimos 5 jogos</td><td>1</td><td>2</td><td></td><td></td></tr>
+<tr><td class="rot"><b>Soma (SM / SV)</b></td><td></td><td></td><td><b>0,4492</b></td><td><b>0,5508</b></td></tr>
+<tr><td class="rot"><b>Ajustada (SMA / SVA)</b>, DM = 0,1665</td><td></td><td></td><td><b>0,5325</b></td><td><b>0,4675</b></td></tr>
+<tr><td class="rot"><b>Empate (E)</b></td><td colspan="4">33,30%</td></tr>
+</table></details>
+<details><summary><img class="escudo" src="../escudos/vitoria.png" alt="">Vitória x <img class="escudo" src="../escudos/internacional.png" alt="">Internacional <span style="font-weight:400;color:#59636e">(rodada 17)</span></summary>
+<table>
+<tr><th class="time">Indicador</th><th>Vitória</th><th>Internacional</th><th>Fator mandante</th><th>Fator visitante</th></tr>
+<tr><td class="rot">1. Pontos nos &uacute;ltimos 5 jogos</td><td>5 (5 j)</td><td>8 (5 j)</td><td>0,1232</td><td>0,1800</td></tr>
+<tr><td class="rot">2. Pontos em casa / fora</td><td>16</td><td>10</td><td>0,0600</td><td>0,0395</td></tr>
+<tr><td class="rot">3. Pontos</td><td>19</td><td>21</td><td>0,0473</td><td>0,0522</td></tr>
+<tr><td class="rot">4. Posi&ccedil;&atilde;o</td><td>14&ordm;</td><td>11&ordm;</td><td>0,0293</td><td>0,0403</td></tr>
+<tr><td class="rot">5. Nota de elenco</td><td>1466,5</td><td>1711,2</td><td>0,1592</td><td>0,1724</td></tr>
+<tr><td class="rot">6. Posi&ccedil;&atilde;o no ano anterior</td><td>15&ordm;</td><td>16&ordm;</td><td>0,0520</td><td>0,0446</td></tr>
+<tr><td class="rot">7. Empates nos &uacute;ltimos 5 jogos</td><td>2</td><td>2</td><td></td><td></td></tr>
+<tr><td class="rot"><b>Soma (SM / SV)</b></td><td></td><td></td><td><b>0,4710</b></td><td><b>0,5290</b></td></tr>
+<tr><td class="rot"><b>Ajustada (SMA / SVA)</b>, DM = 0,1665</td><td></td><td></td><td><b>0,5542</b></td><td><b>0,4458</b></td></tr>
+<tr><td class="rot"><b>Empate (E)</b></td><td colspan="4">31,28%</td></tr>
+</table></details>
+<details><summary><img class="escudo" src="../escudos/gremio.png" alt="">Grêmio x <img class="escudo" src="../escudos/santos.png" alt="">Santos <span style="font-weight:400;color:#59636e">(rodada 17)</span></summary>
+<table>
+<tr><th class="time">Indicador</th><th>Grêmio</th><th>Santos</th><th>Fator mandante</th><th>Fator visitante</th></tr>
+<tr><td class="rot">1. Pontos nos &uacute;ltimos 5 jogos</td><td>5 (5 j)</td><td>5 (5 j)</td><td>0,1516</td><td>0,1516</td></tr>
+<tr><td class="rot">2. Pontos em casa / fora</td><td>14</td><td>4</td><td>0,0734</td><td>0,0261</td></tr>
+<tr><td class="rot">3. Pontos</td><td>18</td><td>18</td><td>0,0497</td><td>0,0497</td></tr>
+<tr><td class="rot">4. Posi&ccedil;&atilde;o</td><td>15&ordm;</td><td>16&ordm;</td><td>0,0375</td><td>0,0321</td></tr>
+<tr><td class="rot">5. Nota de elenco</td><td>1985,6</td><td>3205,9</td><td>0,1328</td><td>0,1989</td></tr>
+<tr><td class="rot">6. Posi&ccedil;&atilde;o no ano anterior</td><td>9&ordm;</td><td>12&ordm;</td><td>0,0546</td><td>0,0420</td></tr>
+<tr><td class="rot">7. Empates nos &uacute;ltimos 5 jogos</td><td>2</td><td>2</td><td></td><td></td></tr>
+<tr><td class="rot"><b>Soma (SM / SV)</b></td><td></td><td></td><td><b>0,4996</b></td><td><b>0,5004</b></td></tr>
+<tr><td class="rot"><b>Ajustada (SMA / SVA)</b>, DM = 0,1665</td><td></td><td></td><td><b>0,5829</b></td><td><b>0,4171</b></td></tr>
+<tr><td class="rot"><b>Empate (E)</b></td><td colspan="4">27,98%</td></tr>
+</table></details>
+<details><summary><img class="escudo" src="../escudos/mirassol.png" alt="">Mirassol x <img class="escudo" src="../escudos/fluminense.png" alt="">Fluminense <span style="font-weight:400;color:#59636e">(rodada 17)</span></summary>
+<table>
+<tr><th class="time">Indicador</th><th>Mirassol</th><th>Fluminense</th><th>Fator mandante</th><th>Fator visitante</th></tr>
+<tr><td class="rot">1. Pontos nos &uacute;ltimos 5 jogos</td><td>7 (5 j)</td><td>10 (5 j)</td><td>0,1288</td><td>0,1743</td></tr>
+<tr><td class="rot">2. Pontos em casa / fora</td><td>9</td><td>8</td><td>0,0522</td><td>0,0473</td></tr>
+<tr><td class="rot">3. Pontos</td><td>13</td><td>30</td><td>0,0301</td><td>0,0694</td></tr>
+<tr><td class="rot">4. Posi&ccedil;&atilde;o</td><td>19&ordm;</td><td>3&ordm;</td><td>0,0095</td><td>0,0601</td></tr>
+<tr><td class="rot">5. Nota de elenco</td><td>862,7</td><td>3646,5</td><td>0,0905</td><td>0,2412</td></tr>
+<tr><td class="rot">6. Posi&ccedil;&atilde;o no ano anterior</td><td>4&ordm;</td><td>5&ordm;</td><td>0,0497</td><td>0,0469</td></tr>
+<tr><td class="rot">7. Empates nos &uacute;ltimos 5 jogos</td><td>1</td><td>1</td><td></td><td></td></tr>
+<tr><td class="rot"><b>Soma (SM / SV)</b></td><td></td><td></td><td><b>0,3608</b></td><td><b>0,6392</b></td></tr>
+<tr><td class="rot"><b>Ajustada (SMA / SVA)</b>, DM = 0,1665</td><td></td><td></td><td><b>0,4440</b></td><td><b>0,5560</b></td></tr>
+<tr><td class="rot"><b>Empate (E)</b></td><td colspan="4">28,35%</td></tr>
+</table></details>
+<details><summary><img class="escudo" src="../escudos/flamengo.png" alt="">Flamengo x <img class="escudo" src="../escudos/palmeiras.png" alt="">Palmeiras <span style="font-weight:400;color:#59636e">(rodada 17)</span></summary>
+<table>
+<tr><th class="time">Indicador</th><th>Flamengo</th><th>Palmeiras</th><th>Fator mandante</th><th>Fator visitante</th></tr>
+<tr><td class="rot">1. Pontos nos &uacute;ltimos 5 jogos</td><td>11 (5 j)</td><td>9 (5 j)</td><td>0,1648</td><td>0,1384</td></tr>
+<tr><td class="rot">2. Pontos em casa / fora</td><td>14</td><td>15</td><td>0,0482</td><td>0,0513</td></tr>
+<tr><td class="rot">3. Pontos</td><td>31</td><td>35</td><td>0,0467</td><td>0,0528</td></tr>
+<tr><td class="rot">4. Posi&ccedil;&atilde;o</td><td>2&ordm;</td><td>1&ordm;</td><td>0,0340</td><td>0,0357</td></tr>
+<tr><td class="rot">5. Nota de elenco</td><td>6126,2</td><td>5868,4</td><td>0,1728</td><td>0,1588</td></tr>
+<tr><td class="rot">6. Posi&ccedil;&atilde;o no ano anterior</td><td>1&ordm;</td><td>2&ordm;</td><td>0,0495</td><td>0,0471</td></tr>
+<tr><td class="rot">7. Empates nos &uacute;ltimos 5 jogos</td><td>2</td><td>3</td><td></td><td></td></tr>
+<tr><td class="rot"><b>Soma (SM / SV)</b></td><td></td><td></td><td><b>0,5159</b></td><td><b>0,4841</b></td></tr>
+<tr><td class="rot"><b>Ajustada (SMA / SVA)</b>, DM = 0,1665</td><td></td><td></td><td><b>0,5992</b></td><td><b>0,4008</b></td></tr>
+<tr><td class="rot"><b>Empate (E)</b></td><td colspan="4">27,67%</td></tr>
+</table></details>
+<details><summary><img class="escudo" src="../escudos/cruzeiro.png" alt="">Cruzeiro x <img class="escudo" src="../escudos/chapecoense.png" alt="">Chapecoense <span style="font-weight:400;color:#59636e">(rodada 17)</span></summary>
+<table>
+<tr><th class="time">Indicador</th><th>Cruzeiro</th><th>Chapecoense</th><th>Fator mandante</th><th>Fator visitante</th></tr>
+<tr><td class="rot">1. Pontos nos &uacute;ltimos 5 jogos</td><td>10 (5 j)</td><td>1 (5 j)</td><td>0,2490</td><td>0,0541</td></tr>
+<tr><td class="rot">2. Pontos em casa / fora</td><td>12</td><td>2</td><td>0,0790</td><td>0,0205</td></tr>
+<tr><td class="rot">3. Pontos</td><td>20</td><td>9</td><td>0,0686</td><td>0,0309</td></tr>
+<tr><td class="rot">4. Posi&ccedil;&atilde;o</td><td>13&ordm;</td><td>20&ordm;</td><td>0,0570</td><td>0,0127</td></tr>
+<tr><td class="rot">5. Nota de elenco</td><td>5406,9</td><td>590,8</td><td>0,2962</td><td>0,0355</td></tr>
+<tr><td class="rot">6. Posi&ccedil;&atilde;o no ano anterior</td><td>3&ordm;</td><td>19&ordm;</td><td>0,0834</td><td>0,0132</td></tr>
+<tr><td class="rot">7. Empates nos &uacute;ltimos 5 jogos</td><td>1</td><td>1</td><td></td><td></td></tr>
+<tr><td class="rot"><b>Soma (SM / SV)</b></td><td></td><td></td><td><b>0,8332</b></td><td><b>0,1668</b></td></tr>
+<tr><td class="rot"><b>Ajustada (SMA / SVA)</b>, DM = 0,1665</td><td></td><td></td><td><b>0,9165</b></td><td><b>0,0835</b></td></tr>
+<tr><td class="rot"><b>Empate (E)</b></td><td colspan="4">13,90%</td></tr>
+</table></details>
+<details><summary><img class="escudo" src="../escudos/remo.png" alt="">Remo x <img class="escudo" src="../escudos/athletico-pr.png" alt="">Athletico-PR <span style="font-weight:400;color:#59636e">(rodada 17)</span></summary>
+<table>
+<tr><th class="time">Indicador</th><th>Remo</th><th>Athletico-PR</th><th>Fator mandante</th><th>Fator visitante</th></tr>
+<tr><td class="rot">1. Pontos nos &uacute;ltimos 5 jogos</td><td>7 (5 j)</td><td>5 (5 j)</td><td>0,1718</td><td>0,1314</td></tr>
+<tr><td class="rot">2. Pontos em casa / fora</td><td>7</td><td>4</td><td>0,0604</td><td>0,0391</td></tr>
+<tr><td class="rot">3. Pontos</td><td>15</td><td>24</td><td>0,0383</td><td>0,0612</td></tr>
+<tr><td class="rot">4. Posi&ccedil;&atilde;o</td><td>18&ordm;</td><td>5&ordm;</td><td>0,0133</td><td>0,0564</td></tr>
+<tr><td class="rot">5. Nota de elenco</td><td>561,5</td><td>3312,0</td><td>0,0914</td><td>0,2403</td></tr>
+<tr><td class="rot">6. Posi&ccedil;&atilde;o no ano anterior</td><td>20&ordm;</td><td>18&ordm;</td><td>0,0322</td><td>0,0644</td></tr>
+<tr><td class="rot">7. Empates nos &uacute;ltimos 5 jogos</td><td>1</td><td>2</td><td></td><td></td></tr>
+<tr><td class="rot"><b>Soma (SM / SV)</b></td><td></td><td></td><td><b>0,4073</b></td><td><b>0,5927</b></td></tr>
+<tr><td class="rot"><b>Ajustada (SMA / SVA)</b>, DM = 0,1665</td><td></td><td></td><td><b>0,4905</b></td><td><b>0,5095</b></td></tr>
+<tr><td class="rot"><b>Empate (E)</b></td><td colspan="4">38,84%</td></tr>
+</table></details>
+<details><summary><img class="escudo" src="../escudos/corinthians.png" alt="">Corinthians x <img class="escudo" src="../escudos/atletico-mg.png" alt="">Atlético-MG <span style="font-weight:400;color:#59636e">(rodada 17)</span></summary>
+<table>
+<tr><th class="time">Indicador</th><th>Corinthians</th><th>Atlético-MG</th><th>Fator mandante</th><th>Fator visitante</th></tr>
+<tr><td class="rot">1. Pontos nos &uacute;ltimos 5 jogos</td><td>7 (5 j)</td><td>7 (5 j)</td><td>0,1516</td><td>0,1516</td></tr>
+<tr><td class="rot">2. Pontos em casa / fora</td><td>11</td><td>6</td><td>0,0622</td><td>0,0373</td></tr>
+<tr><td class="rot">3. Pontos</td><td>18</td><td>21</td><td>0,0459</td><td>0,0536</td></tr>
+<tr><td class="rot">4. Posi&ccedil;&atilde;o</td><td>17&ordm;</td><td>10&ordm;</td><td>0,0205</td><td>0,0492</td></tr>
+<tr><td class="rot">5. Nota de elenco</td><td>4099,1</td><td>3068,7</td><td>0,1937</td><td>0,1379</td></tr>
+<tr><td class="rot">6. Posi&ccedil;&atilde;o no ano anterior</td><td>13&ordm;</td><td>11&ordm;</td><td>0,0435</td><td>0,0531</td></tr>
+<tr><td class="rot">7. Empates nos &uacute;ltimos 5 jogos</td><td>1</td><td>1</td><td></td><td></td></tr>
+<tr><td class="rot"><b>Soma (SM / SV)</b></td><td></td><td></td><td><b>0,5173</b></td><td><b>0,4827</b></td></tr>
+<tr><td class="rot"><b>Ajustada (SMA / SVA)</b>, DM = 0,1665</td><td></td><td></td><td><b>0,6006</b></td><td><b>0,3994</b></td></tr>
+<tr><td class="rot"><b>Empate (E)</b></td><td colspan="4">24,11%</td></tr>
+</table></details>
+<details><summary><img class="escudo" src="../escudos/vasco.png" alt="">Vasco x <img class="escudo" src="../escudos/bragantino.png" alt="">Bragantino <span style="font-weight:400;color:#59636e">(rodada 17)</span></summary>
+<table>
+<tr><th class="time">Indicador</th><th>Vasco</th><th>Bragantino</th><th>Fator mandante</th><th>Fator visitante</th></tr>
+<tr><td class="rot">1. Pontos nos &uacute;ltimos 5 jogos</td><td>7 (5 j)</td><td>9 (5 j)</td><td>0,1356</td><td>0,1675</td></tr>
+<tr><td class="rot">2. Pontos em casa / fora</td><td>16</td><td>10</td><td>0,0600</td><td>0,0395</td></tr>
+<tr><td class="rot">3. Pontos</td><td>20</td><td>23</td><td>0,0463</td><td>0,0532</td></tr>
+<tr><td class="rot">4. Posi&ccedil;&atilde;o</td><td>12&ordm;</td><td>6&ordm;</td><td>0,0268</td><td>0,0429</td></tr>
+<tr><td class="rot">5. Nota de elenco</td><td>4033,9</td><td>2548,5</td><td>0,2060</td><td>0,1256</td></tr>
+<tr><td class="rot">6. Posi&ccedil;&atilde;o no ano anterior</td><td>14&ordm;</td><td>10&ordm;</td><td>0,0386</td><td>0,0580</td></tr>
+<tr><td class="rot">7. Empates nos &uacute;ltimos 5 jogos</td><td>1</td><td>0</td><td></td><td></td></tr>
+<tr><td class="rot"><b>Soma (SM / SV)</b></td><td></td><td></td><td><b>0,5134</b></td><td><b>0,4866</b></td></tr>
+<tr><td class="rot"><b>Ajustada (SMA / SVA)</b>, DM = 0,1665</td><td></td><td></td><td><b>0,5966</b></td><td><b>0,4034</b></td></tr>
+<tr><td class="rot"><b>Empate (E)</b></td><td colspan="4">23,25%</td></tr>
+</table></details>
+<details><summary><img class="escudo" src="../escudos/coritiba.png" alt="">Coritiba x <img class="escudo" src="../escudos/bahia.png" alt="">Bahia <span style="font-weight:400;color:#59636e">(rodada 17)</span></summary>
+<table>
+<tr><th class="time">Indicador</th><th>Coritiba</th><th>Bahia</th><th>Fator mandante</th><th>Fator visitante</th></tr>
+<tr><td class="rot">1. Pontos nos &uacute;ltimos 5 jogos</td><td>7 (5 j)</td><td>3 (5 j)</td><td>0,1982</td><td>0,1049</td></tr>
+<tr><td class="rot">2. Pontos em casa / fora</td><td>9</td><td>13</td><td>0,0418</td><td>0,0577</td></tr>
+<tr><td class="rot">3. Pontos</td><td>23</td><td>23</td><td>0,0497</td><td>0,0497</td></tr>
+<tr><td class="rot">4. Posi&ccedil;&atilde;o</td><td>7&ordm;</td><td>7&ordm;</td><td>0,0348</td><td>0,0348</td></tr>
+<tr><td class="rot">5. Nota de elenco</td><td>1499,8</td><td>3483,5</td><td>0,1121</td><td>0,2195</td></tr>
+<tr><td class="rot">6. Posi&ccedil;&atilde;o no ano anterior</td><td>17&ordm;</td><td>7&ordm;</td><td>0,0241</td><td>0,0724</td></tr>
+<tr><td class="rot">7. Empates nos &uacute;ltimos 5 jogos</td><td>1</td><td>3</td><td></td><td></td></tr>
+<tr><td class="rot"><b>Soma (SM / SV)</b></td><td></td><td></td><td><b>0,4608</b></td><td><b>0,5392</b></td></tr>
+<tr><td class="rot"><b>Ajustada (SMA / SVA)</b>, DM = 0,1665</td><td></td><td></td><td><b>0,5441</b></td><td><b>0,4559</b></td></tr>
+<tr><td class="rot"><b>Empate (E)</b></td><td colspan="4">32,78%</td></tr>
+</table></details>
+<details><summary><img class="escudo" src="../escudos/bahia.png" alt="">Bahia x <img class="escudo" src="../escudos/chapecoense.png" alt="">Chapecoense <span style="font-weight:400;color:#59636e">(rodada 4)</span></summary>
+<table>
+<tr><th class="time">Indicador</th><th>Bahia</th><th>Chapecoense</th><th>Fator mandante</th><th>Fator visitante</th></tr>
+<tr><td class="rot">1. Pontos nos &uacute;ltimos 5 jogos</td><td>3 (5 j)</td><td>1 (5 j)</td><td>0,1949</td><td>0,1083</td></tr>
+<tr><td class="rot">2. Pontos em casa / fora</td><td>10</td><td>2</td><td>0,0763</td><td>0,0232</td></tr>
+<tr><td class="rot">3. Pontos</td><td>23</td><td>9</td><td>0,0715</td><td>0,0280</td></tr>
+<tr><td class="rot">4. Posi&ccedil;&atilde;o</td><td>7&ordm;</td><td>20&ordm;</td><td>0,0615</td><td>0,0082</td></tr>
+<tr><td class="rot">5. Nota de elenco</td><td>3483,5</td><td>590,8</td><td>0,2441</td><td>0,0875</td></tr>
+<tr><td class="rot">6. Posi&ccedil;&atilde;o no ano anterior</td><td>7&ordm;</td><td>19&ordm;</td><td>0,0805</td><td>0,0161</td></tr>
+<tr><td class="rot">7. Empates nos &uacute;ltimos 5 jogos</td><td>3</td><td>1</td><td></td><td></td></tr>
+<tr><td class="rot"><b>Soma (SM / SV)</b></td><td></td><td></td><td><b>0,7287</b></td><td><b>0,2713</b></td></tr>
+<tr><td class="rot"><b>Ajustada (SMA / SVA)</b>, DM = 0,1665</td><td></td><td></td><td><b>0,8120</b></td><td><b>0,1880</b></td></tr>
+<tr><td class="rot"><b>Empate (E)</b></td><td colspan="4">17,29%</td></tr>
+</table></details>
+<details><summary><img class="escudo" src="../escudos/botafogo.png" alt="">Botafogo x <img class="escudo" src="../escudos/vitoria.png" alt="">Vitória <span style="font-weight:400;color:#59636e">(rodada 4)</span></summary>
+<table>
+<tr><th class="time">Indicador</th><th>Botafogo</th><th>Vitória</th><th>Fator mandante</th><th>Fator visitante</th></tr>
+<tr><td class="rot">1. Pontos nos &uacute;ltimos 5 jogos</td><td>8 (5 j)</td><td>5 (5 j)</td><td>0,1800</td><td>0,1232</td></tr>
+<tr><td class="rot">2. Pontos em casa / fora</td><td>11</td><td>3</td><td>0,0732</td><td>0,0263</td></tr>
+<tr><td class="rot">3. Pontos</td><td>21</td><td>19</td><td>0,0522</td><td>0,0473</td></tr>
+<tr><td class="rot">4. Posi&ccedil;&atilde;o</td><td>9&ordm;</td><td>14&ordm;</td><td>0,0431</td><td>0,0265</td></tr>
+<tr><td class="rot">5. Nota de elenco</td><td>3103,3</td><td>1466,5</td><td>0,2101</td><td>0,1215</td></tr>
+<tr><td class="rot">6. Posi&ccedil;&atilde;o no ano anterior</td><td>6&ordm;</td><td>15&ordm;</td><td>0,0672</td><td>0,0294</td></tr>
+<tr><td class="rot">7. Empates nos &uacute;ltimos 5 jogos</td><td>2</td><td>2</td><td></td><td></td></tr>
+<tr><td class="rot"><b>Soma (SM / SV)</b></td><td></td><td></td><td><b>0,6258</b></td><td><b>0,3742</b></td></tr>
+<tr><td class="rot"><b>Ajustada (SMA / SVA)</b>, DM = 0,1665</td><td></td><td></td><td><b>0,7091</b></td><td><b>0,2909</b></td></tr>
+<tr><td class="rot"><b>Empate (E)</b></td><td colspan="4">20,39%</td></tr>
+</table></details>
+<details><summary><img class="escudo" src="../escudos/flamengo.png" alt="">Flamengo x <img class="escudo" src="../escudos/mirassol.png" alt="">Mirassol <span style="font-weight:400;color:#59636e">(rodada 4)</span></summary>
+<table>
+<tr><th class="time">Indicador</th><th>Flamengo</th><th>Mirassol</th><th>Fator mandante</th><th>Fator visitante</th></tr>
+<tr><td class="rot">1. Pontos nos &uacute;ltimos 5 jogos</td><td>11 (5 j)</td><td>7 (5 j)</td><td>0,1804</td><td>0,1227</td></tr>
+<tr><td class="rot">2. Pontos em casa / fora</td><td>14</td><td>4</td><td>0,0734</td><td>0,0261</td></tr>
+<tr><td class="rot">3. Pontos</td><td>31</td><td>13</td><td>0,0701</td><td>0,0294</td></tr>
+<tr><td class="rot">4. Posi&ccedil;&atilde;o</td><td>2&ordm;</td><td>19&ordm;</td><td>0,0606</td><td>0,0091</td></tr>
+<tr><td class="rot">5. Nota de elenco</td><td>6126,2</td><td>862,7</td><td>0,3083</td><td>0,0234</td></tr>
+<tr><td class="rot">6. Posi&ccedil;&atilde;o no ano anterior</td><td>1&ordm;</td><td>4&ordm;</td><td>0,0520</td><td>0,0446</td></tr>
+<tr><td class="rot">7. Empates nos &uacute;ltimos 5 jogos</td><td>2</td><td>1</td><td></td><td></td></tr>
+<tr><td class="rot"><b>Soma (SM / SV)</b></td><td></td><td></td><td><b>0,7448</b></td><td><b>0,2552</b></td></tr>
+<tr><td class="rot"><b>Ajustada (SMA / SVA)</b>, DM = 0,1665</td><td></td><td></td><td><b>0,8281</b></td><td><b>0,1719</b></td></tr>
+<tr><td class="rot"><b>Empate (E)</b></td><td colspan="4">16,18%</td></tr>
+</table></details>
+</div>
+</body>
+</html>
