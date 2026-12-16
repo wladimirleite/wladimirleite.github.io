@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%E2%9A%BD</text></svg>">
+<title>Classifica&ccedil;&atilde;o antes da rodada 37</title>
+<style>
+body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #f4f5f7; color: #1f2328; }
+.conteudo { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 26px; margin: 0 0 4px; }
+h2 { font-size: 18px; margin: 28px 0 10px; }
+.sub { color: #59636e; font-size: 14px; margin-bottom: 20px; }
+.caixa { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; }
+th { background: #24292f; color: #fff; font-weight: 600; padding: 8px 6px; }
+td { padding: 7px 6px; border-bottom: 1px solid #eaeef2; text-align: center; font-variant-numeric: tabular-nums; }
+tr:hover td { background: #f6f8fa; }
+td.time, th.time { text-align: left; }
+td.time { font-weight: 600; }
+td.pts { font-weight: 700; }
+.pos { display: inline-block; width: 26px; height: 26px; line-height: 26px; border-radius: 50%; font-weight: 700; }
+.z-lib .pos { background: #1f6feb; color: #fff; }
+.z-pre .pos { background: #79b8ff; color: #0b2a4a; }
+.z-sul .pos { background: #2da44e; color: #fff; }
+.z-reb .pos { background: #cf222e; color: #fff; }
+.forma span { display: inline-block; width: 18px; height: 18px; line-height: 18px; border-radius: 50%;
+  color: #fff; font-size: 11px; font-weight: 700; margin: 0 1px; }
+td.forma { white-space: nowrap; }
+.f-V { background: #2da44e; } .f-E { background: #8c959f; } .f-D { background: #cf222e; }
+.legenda { font-size: 13px; color: #59636e; margin-top: 12px; }
+.legenda span.cor { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -1px; margin: 0 4px 0 14px; }
+.nota { font-size: 13px; color: #59636e; margin-top: 10px; }
+ul.lista { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); list-style: none; padding: 0; margin: 0; }
+ul.lista li { padding: 10px 14px; border-bottom: 1px solid #eaeef2; }
+a { color: #0969da; text-decoration: none; } a:hover { text-decoration: underline; }
+.voltar { font-size: 13px; margin-bottom: 14px; display: inline-block; }
+td.mand { text-align: right; font-weight: 600; } td.visi { text-align: left; font-weight: 600; }
+td.data { color: #59636e; font-size: 13px; white-space: nowrap; }
+td.pct { width: 64px; } td.fav { font-weight: 700; }
+.barra { display: flex; height: 12px; border-radius: 6px; overflow: hidden; min-width: 140px; }
+.seg-m { background: #1f6feb; } .seg-e { background: #afb8c1; } .seg-v { background: #e16f24; }
+th.c-m { color: #a5c8ff; } th.c-v { color: #ffc8a0; }
+details { background: #fff; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.12); margin-bottom: 8px; overflow-x: auto; }
+summary { cursor: pointer; padding: 10px 14px; font-weight: 600; }
+details table { font-size: 13px; } details td, details th { padding: 5px 8px; }
+details th { background: #eaeef2; color: #1f2328; }
+td.rot { text-align: left; color: #59636e; }
+td.placar { font-weight: 700; white-space: nowrap; }
+img.escudo { width: 22px; height: 22px; object-fit: contain; vertical-align: middle; margin: -3px 7px 0 0; }
+img.escudo.dir { margin: -3px 0 0 7px; }
+td.time, td.mand, td.visi { white-space: nowrap; }
+td.ok { background: #dafbe1 !important; color: #116329; box-shadow: inset 0 0 0 2px #2da44e; }
+td.erro { background: #ffebe9 !important; color: #a40e26; box-shadow: inset 0 0 0 2px #cf222e; }
+td.destaque { font-size: 20px; font-weight: 700; width: 90px; }
+.grade { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+@media (max-width: 760px) { .grade { grid-template-columns: 1fr; } }
+.caixa h3 { font-size: 15px; margin: 0; padding: 10px 12px; }
+td.num { text-align: right; white-space: nowrap; width: 58px; }
+td.barra-c { width: 30%; }
+.bfundo { background: #eaeef2; border-radius: 4px; height: 9px; min-width: 50px; }
+.bval { height: 9px; border-radius: 4px; }
+tr.zero td { color: #8c959f; }
+.grade th { white-space: nowrap; }
+.nota.pad { padding: 0 12px 12px; }
+.grafico { margin-bottom: 18px; }
+.grafico .nota.pad { margin-top: 0; }
+.area-grafico { position: relative; padding: 0 8px 4px; }
+.area-grafico svg { width: 100%; height: auto; display: block; }
+.area-grafico svg text { font-size: 12px; fill: #59636e; }
+.linha-grade { stroke: #eaeef2; } .base { stroke: #8c959f; }
+.serie, .guia, .marcador { pointer-events: none; }
+.marcador { stroke: #fff; stroke-width: 2; }
+.dica { position: absolute; display: none; pointer-events: none; background: #fff; border: 1px solid #d0d7de;
+  border-radius: 6px; padding: 6px 9px; font-size: 13px; box-shadow: 0 2px 8px rgba(0,0,0,.15); white-space: nowrap; }
+.dica img { width: 18px; height: 18px; object-fit: contain; vertical-align: -4px; margin-right: 5px; }
+.selecao { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 18px; }
+.selecao button { font: inherit; font-size: 13px; color: #1f2328; background: #fff; border: 1px solid #d0d7de;
+  border-radius: 14px; padding: 3px 10px 3px 5px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+.selecao button:hover { background: #f6f8fa; }
+.selecao button img { width: 18px; height: 18px; object-fit: contain; }
+.selecao button[aria-pressed=true] { font-weight: 600; }
+.selecao button.limpar { padding-left: 10px; color: #59636e; }
+details.dados { box-shadow: none; border-top: 1px solid #eaeef2; border-radius: 0; margin: 0; }
+details.dados summary { font-weight: 400; font-size: 13px; color: #0969da; }
+.rolagem { overflow-x: auto; } details.dados td { padding: 4px 6px; }
+.sub.rodada { font-size: 18px; font-weight: 600; color: #1f2328; margin: 10px 0 18px; }
+.atalhos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 26px; }
+@media (max-width: 600px) { .atalhos { grid-template-columns: 1fr; } }
+a.atalho { display: flex; align-items: center; gap: 14px; background: #fff; border-radius: 10px; padding: 16px 18px;
+  box-shadow: 0 1px 3px rgba(0,0,0,.12); color: #1f2328; transition: box-shadow .15s, transform .15s; }
+a.atalho:hover { text-decoration: none; box-shadow: 0 4px 14px rgba(0,0,0,.16); transform: translateY(-1px); }
+.icone { flex: none; width: 50px; height: 50px; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #fff; }
+.icone svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icone svg .cheio { fill: currentColor; stroke: none; }
+.i-previsao { background: #1f6feb; } .i-simulacao { background: #e16f24; }
+.i-classificacao { background: #2da44e; } .i-evolucao { background: #8250df; }
+a.atalho b { display: block; font-size: 17px; margin-bottom: 2px; } a.atalho small { color: #59636e; font-size: 13px; }
+.secundario { font-size: 14px; }
+ul.lista li b { display: inline-block; min-width: 170px; }
+ul.lista li a { margin-right: 14px; }
+@media (max-width: 600px) {
+  .conteudo { padding: 16px 10px 40px; }
+  h1 { font-size: 22px; } h2 { font-size: 17px; margin-top: 24px; }
+  table { font-size: 13px; } th, td { padding: 6px 4px; }
+  img.escudo { margin-right: 5px; } img.escudo.dir { margin-left: 5px; }
+  ul.lista li b { display: block; margin-bottom: 2px; }
+  table.classif th:nth-child(8), table.classif td:nth-child(8), table.classif th:nth-child(9),
+  table.classif td:nth-child(9), table.classif th:nth-child(11), table.classif td:nth-child(11) { display: none; }
+  .pos { width: 22px; height: 22px; line-height: 22px; font-size: 12px; }
+  .forma span { width: 15px; height: 15px; line-height: 15px; font-size: 9px; margin: 0; }
+  table.jogos, table.jogos tbody { display: block; }
+  table.jogos tr:first-child { display: none; }
+  table.jogos tr { display: grid; grid-template-columns: 1fr auto 1fr; column-gap: 10px; row-gap: 4px;
+    grid-template-areas: 'data data data' 'mand plac visi' 'pm pe pv' 'barra barra barra';
+    padding: 10px 12px; border-bottom: 1px solid #eaeef2; }
+  table.jogos tr:last-child { border-bottom: 0; }
+  table.jogos td { border: 0; padding: 0; background: none; }
+  table.jogos td.data { grid-area: data; text-align: center; }
+  table.jogos td.mand { grid-area: mand; white-space: normal; font-size: 14px; }
+  table.jogos td.visi { grid-area: visi; white-space: normal; font-size: 14px; }
+  table.jogos td.placar { grid-area: plac; align-self: center; font-size: 14px; }
+  table.jogos td.pct { width: auto; padding: 1px 5px; border-radius: 4px; }
+  table.jogos td.p-m { grid-area: pm; justify-self: end; }
+  table.jogos td.p-e { grid-area: pe; justify-self: center; }
+  table.jogos td.p-v { grid-area: pv; justify-self: start; }
+  table.jogos td.p-e::before { content: 'empate '; font-weight: 400; font-size: 12px; color: #59636e; }
+  table.jogos td.b { grid-area: barra; padding-top: 2px; }
+  table.jogos .barra { min-width: 0; height: 8px; }
+}
+</style>
+</head>
+<body>
+<div class="conteudo">
+<a class="voltar" href="index.html">&larr; P&aacute;gina inicial</a>
+<h1>Classifica&ccedil;&atilde;o antes da rodada 37</h1>
+<div class="sub">Brasileir&atilde;o S&eacute;rie A 2026 &middot; 359 jogos considerados (at&eacute; 24/11/2026 18:00) &middot; gerado em 16/12/2026 11:58</div>
+<div class="caixa"><table class="classif">
+<tr><th>#</th><th class="time">Time</th><th>P</th><th>J</th><th>V</th><th>E</th><th>D</th><th>GP</th><th>GC</th><th>SG</th><th>%</th><th>&Uacute;ltimos 5</th></tr>
+<tr class="z-lib"><td><span class="pos">1</span></td><td class="time"><img class="escudo" src="../escudos/flamengo.png" alt="">Flamengo</td><td class="pts">80</td><td>36</td><td>24</td><td>8</td><td>4</td><td>74</td><td>31</td><td>+43</td><td>74</td><td class="forma"><span class="f-V">V</span><span class="f-V">V</span><span class="f-V">V</span><span class="f-V">V</span><span class="f-E">E</span></td></tr>
+<tr class="z-lib"><td><span class="pos">2</span></td><td class="time"><img class="escudo" src="../escudos/palmeiras.png" alt="">Palmeiras</td><td class="pts">74</td><td>36</td><td>21</td><td>11</td><td>4</td><td>64</td><td>26</td><td>+38</td><td>69</td><td class="forma"><span class="f-V">V</span><span class="f-E">E</span><span class="f-V">V</span><span class="f-D">D</span><span class="f-E">E</span></td></tr>
+<tr class="z-lib"><td><span class="pos">3</span></td><td class="time"><img class="escudo" src="../escudos/cruzeiro.png" alt="">Cruzeiro</td><td class="pts">66</td><td>36</td><td>20</td><td>6</td><td>10</td><td>59</td><td>50</td><td>+9</td><td>61</td><td class="forma"><span class="f-V">V</span><span class="f-V">V</span><span class="f-V">V</span><span class="f-V">V</span><span class="f-V">V</span></td></tr>
+<tr class="z-lib"><td><span class="pos">4</span></td><td class="time"><img class="escudo" src="../escudos/fluminense.png" alt="">Fluminense</td><td class="pts">63</td><td>36</td><td>18</td><td>9</td><td>9</td><td>57</td><td>42</td><td>+15</td><td>58</td><td class="forma"><span class="f-D">D</span><span class="f-V">V</span><span class="f-V">V</span><span class="f-V">V</span><span class="f-V">V</span></td></tr>
+<tr class="z-pre"><td><span class="pos">5</span></td><td class="time"><img class="escudo" src="../escudos/athletico-pr.png" alt="">Athletico-PR</td><td class="pts">57</td><td>36</td><td>16</td><td>9</td><td>11</td><td>56</td><td>47</td><td>+9</td><td>53</td><td class="forma"><span class="f-E">E</span><span class="f-D">D</span><span class="f-D">D</span><span class="f-D">D</span><span class="f-V">V</span></td></tr>
+<tr class="z-pre"><td><span class="pos">6</span></td><td class="time"><img class="escudo" src="../escudos/bahia.png" alt="">Bahia</td><td class="pts">54</td><td>36</td><td>14</td><td>12</td><td>10</td><td>50</td><td>46</td><td>+4</td><td>50</td><td class="forma"><span class="f-E">E</span><span class="f-V">V</span><span class="f-D">D</span><span class="f-E">E</span><span class="f-D">D</span></td></tr>
+<tr class="z-sul"><td><span class="pos">7</span></td><td class="time"><img class="escudo" src="../escudos/atletico-mg.png" alt="">Atlético-MG</td><td class="pts">51</td><td>35</td><td>14</td><td>9</td><td>12</td><td>44</td><td>40</td><td>+4</td><td>49</td><td class="forma"><span class="f-V">V</span><span class="f-D">D</span><span class="f-D">D</span><span class="f-D">D</span><span class="f-E">E</span></td></tr>
+<tr class="z-sul"><td><span class="pos">8</span></td><td class="time"><img class="escudo" src="../escudos/bragantino.png" alt="">Bragantino</td><td class="pts">50</td><td>36</td><td>14</td><td>8</td><td>14</td><td>46</td><td>41</td><td>+5</td><td>46</td><td class="forma"><span class="f-D">D</span><span class="f-V">V</span><span class="f-V">V</span><span class="f-D">D</span><span class="f-V">V</span></td></tr>
+<tr class="z-sul"><td><span class="pos">9</span></td><td class="time"><img class="escudo" src="../escudos/santos.png" alt="">Santos</td><td class="pts">50</td><td>36</td><td>13</td><td>11</td><td>12</td><td>51</td><td>51</td><td>0</td><td>46</td><td class="forma"><span class="f-E">E</span><span class="f-E">E</span><span class="f-D">D</span><span class="f-V">V</span><span class="f-D">D</span></td></tr>
+<tr class="z-sul"><td><span class="pos">10</span></td><td class="time"><img class="escudo" src="../escudos/vasco.png" alt="">Vasco</td><td class="pts">47</td><td>36</td><td>13</td><td>8</td><td>15</td><td>47</td><td>52</td><td>-5</td><td>44</td><td class="forma"><span class="f-D">D</span><span class="f-V">V</span><span class="f-V">V</span><span class="f-V">V</span><span class="f-D">D</span></td></tr>
+<tr class="z-sul"><td><span class="pos">11</span></td><td class="time"><img class="escudo" src="../escudos/sao-paulo.png" alt="">São Paulo</td><td class="pts">45</td><td>36</td><td>12</td><td>9</td><td>15</td><td>40</td><td>41</td><td>-1</td><td>42</td><td class="forma"><span class="f-E">E</span><span class="f-D">D</span><span class="f-E">E</span><span class="f-D">D</span><span class="f-E">E</span></td></tr>
+<tr class="z-sul"><td><span class="pos">12</span></td><td class="time"><img class="escudo" src="../escudos/coritiba.png" alt="">Coritiba</td><td class="pts">45</td><td>36</td><td>12</td><td>9</td><td>15</td><td>41</td><td>52</td><td>-11</td><td>42</td><td class="forma"><span class="f-D">D</span><span class="f-V">V</span><span class="f-D">D</span><span class="f-D">D</span><span class="f-V">V</span></td></tr>
+<tr class=""><td><span class="pos">13</span></td><td class="time"><img class="escudo" src="../escudos/vitoria.png" alt="">Vitória</td><td class="pts">44</td><td>36</td><td>12</td><td>8</td><td>16</td><td>42</td><td>54</td><td>-12</td><td>41</td><td class="forma"><span class="f-E">E</span><span class="f-D">D</span><span class="f-D">D</span><span class="f-V">V</span><span class="f-V">V</span></td></tr>
+<tr class=""><td><span class="pos">14</span></td><td class="time"><img class="escudo" src="../escudos/botafogo.png" alt="">Botafogo</td><td class="pts">43</td><td>36</td><td>11</td><td>10</td><td>15</td><td>47</td><td>58</td><td>-11</td><td>40</td><td class="forma"><span class="f-D">D</span><span class="f-D">D</span><span class="f-V">V</span><span class="f-D">D</span><span class="f-E">E</span></td></tr>
+<tr class=""><td><span class="pos">15</span></td><td class="time"><img class="escudo" src="../escudos/gremio.png" alt="">Grêmio</td><td class="pts">41</td><td>36</td><td>10</td><td>11</td><td>15</td><td>40</td><td>47</td><td>-7</td><td>38</td><td class="forma"><span class="f-V">V</span><span class="f-V">V</span><span class="f-D">D</span><span class="f-E">E</span><span class="f-V">V</span></td></tr>
+<tr class=""><td><span class="pos">16</span></td><td class="time"><img class="escudo" src="../escudos/mirassol.png" alt="">Mirassol</td><td class="pts">41</td><td>36</td><td>10</td><td>11</td><td>15</td><td>39</td><td>49</td><td>-10</td><td>38</td><td class="forma"><span class="f-E">E</span><span class="f-D">D</span><span class="f-V">V</span><span class="f-E">E</span><span class="f-D">D</span></td></tr>
+<tr class="z-reb"><td><span class="pos">17</span></td><td class="time"><img class="escudo" src="../escudos/corinthians.png" alt="">Corinthians</td><td class="pts">40</td><td>35</td><td>10</td><td>10</td><td>15</td><td>40</td><td>42</td><td>-2</td><td>38</td><td class="forma"><span class="f-E">E</span><span class="f-D">D</span><span class="f-V">V</span><span class="f-E">E</span><span class="f-V">V</span></td></tr>
+<tr class="z-reb"><td><span class="pos">18</span></td><td class="time"><img class="escudo" src="../escudos/internacional.png" alt="">Internacional</td><td class="pts">38</td><td>36</td><td>9</td><td>11</td><td>16</td><td>41</td><td>49</td><td>-8</td><td>35</td><td class="forma"><span class="f-V">V</span><span class="f-D">D</span><span class="f-V">V</span><span class="f-D">D</span><span class="f-D">D</span></td></tr>
+<tr class="z-reb"><td><span class="pos">19</span></td><td class="time"><img class="escudo" src="../escudos/remo.png" alt="">Remo</td><td class="pts">32</td><td>36</td><td>7</td><td>11</td><td>18</td><td>41</td><td>61</td><td>-20</td><td>30</td><td class="forma"><span class="f-D">D</span><span class="f-V">V</span><span class="f-D">D</span><span class="f-V">V</span><span class="f-D">D</span></td></tr>
+<tr class="z-reb"><td><span class="pos">20</span></td><td class="time"><img class="escudo" src="../escudos/chapecoense.png" alt="">Chapecoense</td><td class="pts">21</td><td>36</td><td>4</td><td>9</td><td>23</td><td>34</td><td>74</td><td>-40</td><td>19</td><td class="forma"><span class="f-D">D</span><span class="f-D">D</span><span class="f-D">D</span><span class="f-D">D</span><span class="f-D">D</span></td></tr>
+</table></div>
+<div class="legenda"><span class="cor" style="background:#1f6feb"></span>Libertadores (1&ordm; a 4&ordm;)<span class="cor" style="background:#79b8ff"></span>Pr&eacute;-Libertadores (at&eacute; 6&ordm;)<span class="cor" style="background:#2da44e"></span>Sul-Americana (at&eacute; 12&ordm;)<span class="cor" style="background:#cf222e"></span>Rebaixamento (4 &uacute;ltimos)</div>
+<div class="nota">P = pontos, J = jogos, V/E/D = vit&oacute;rias/empates/derrotas, GP/GC = gols pr&oacute;/contra, SG = saldo de gols, % = aproveitamento. Desempate: pontos, vit&oacute;rias, saldo, gols pr&oacute;, confronto direto (cart&otilde;es n&atilde;o considerados).</div>
+<div class="nota"><b>Jogos atrasados ainda n&atilde;o disputados:</b> Atlético-MG x Corinthians (rodada 36)</div>
+</div>
+</body>
+</html>
